@@ -1,44 +1,40 @@
 <!doctype html>
-<html lang="sr-Latn">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="sr-Latn"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>LeHari Chat · IG / Founder / SEO</title>
-<meta name="description" content="Get Haris Memić’s free Instagram, business and SEO tools. Pick a topic for the download, instructions and your first prompt.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>LeHari Chat · IG, Founder &amp; SEO</title>
+<meta name="description" content="Free creator tools for Instagram, business planning and SEO. Download LeHari Chat Studio to draft replies, manage contacts and record scripts on your own computer.">
+<meta property="og:title" content="LeHari Chat · Creator tools and local Studio">
+<meta property="og:image" content="https://lehari1992.github.io/lehari-chat/assets/brand.jpg">
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 0 0,#dce6ff,transparent 50%),#f6f5f1;color:#13233e;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-main{max-width:780px;margin:auto;padding:20px clamp(12px,4vw,34px);min-height:100svh;display:flex;flex-direction:column}
-header,footer,form,.row,.actions{display:flex;align-items:center;gap:10px}header,footer{justify-content:space-between}header{padding-bottom:22px}strong{font-size:22px;letter-spacing:-1px}
-.logo{background:#143dce;color:white;font-size:20px;font-weight:800;letter-spacing:-2px;border-radius:13px;padding:6px 11px}
-button,a,input{font:inherit;color:inherit}button,a{display:inline-flex;align-items:center;justify-content:center;border-radius:14px;background:white;padding:10px 14px;border:1px solid #d4ddee;cursor:pointer;text-decoration:none;font-weight:550;min-height:44px}
-button:hover,a:hover{border-color:#1841d6;color:#1539be}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ff9950;outline-offset:2px}
-#lang,#reset{background:transparent;font-size:14px;border:0;padding:6px 9px}
-.intro{padding:5vh 0 24px}h1{font-size:clamp(34px,6vw,52px);letter-spacing:-.055em;line-height:1.07;margin:12px 0}p{margin:8px 0 14px}small,footer{font-size:13px;color:#495d78}.intro small{font-weight:650;letter-spacing:.1em}
-#topics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-#topics button{display:grid;text-align:left;justify-content:stretch;padding:16px;gap:8px;border-radius:20px}
-#topics b{font-size:19px;letter-spacing:-.5px}#topics span{color:#435576;font-weight:400;font-size:14px}
-#topics svg{width:32px;height:32px;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
-#feed{margin:8px 0 14px}article{padding:18px 20px;border:1px solid #dfe6ef;background:white;border-radius:6px 22px 22px 22px;max-width:96%;margin:14px 0;overflow-wrap:anywhere;animation:pop .28s ease-out}
-.me{width:fit-content;background:#1b3fc3;border:0;color:white;margin-left:auto;border-radius:22px 22px 6px 22px;padding:9px 17px}
-h2{margin:0;font-size:24px;letter-spacing:-.7px}
-.actions{flex-wrap:wrap;margin:10px 0}.main{background:#153ed0;color:white;border:0}.main:hover{background:#092caa;color:white}
-blockquote{background:#f3f6fb;margin:12px 0;border-left:3px solid #ff8745;padding:12px 16px;border-radius:0 10px 10px 0}
-summary{cursor:pointer;font-weight:600;padding:8px 0}
-form{padding:8px;background:white;border:1px solid #d7deea;border-radius:20px;box-shadow:0 10px 28px #0a2f7910;margin-top:auto}
-input{min-width:0;flex:1;background:none;border:none;padding:10px}form button{font-size:22px;width:48px;height:48px}footer{padding:10px 0;flex-wrap:wrap}
-@keyframes pop{from{opacity:.25;transform:translateY(6px)}}
-@media(max-width:540px){.intro{padding-top:8px}#topics{grid-template-columns:1fr}#topics button{grid-template-columns:36px 1fr;padding:10px 14px;gap:0 8px}#topics svg{grid-row:span 2;align-self:center}article{max-width:100%;padding:14px}.actions>*{flex:1 1 auto;font-size:14px}}
-@media(prefers-reduced-motion:reduce){article{animation:none}}
-</style>
-<main>
-<header><div class="row"><span class="logo">LH</span><strong>LeHari Chat</strong></div><div class="row"><button id="reset"></button><button id="lang"></button></div></header>
-<div class="intro"><small>HARIS MEMIĆ　 /　 SHENZHEN</small><h1 id="title"></h1><p id="lead"></p></div>
+*{box-sizing:border-box}body{margin:0;font:16px/1.48 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#101f3d;background:#f7f9fc;--c:#1744ef;--grey:#506078;--border:#dbe1ed}a,button,input{font:inherit;color:inherit}a,button{cursor:pointer;text-decoration:none;transition:background .2s,transform .2s,border-color .2s}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ff8425;outline-offset:3px}
+main{max-width:1180px;margin:auto;padding:0 36px}header,footer,.row,.actions,form,.strap{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:24px 0 20px;border-bottom:1px solid var(--border)}header .mark{background:#111f3b;color:white;display:grid;place-items:center;width:40px;height:40px;text-align:center;border-radius:14px;font-size:22px;letter-spacing:-2px;font-weight:800;padding-right:2px}header .mark i{font-style:normal}em{font-style:normal;color:#ff8425}header strong{font-size:23px;letter-spacing:-1.1px}
+button,a{border:1px solid var(--border);border-radius:13px;padding:10px 16px;background:#fff;font-size:14px;font-weight:600}button:hover,a:hover{transform:translateY(-2px);border-color:#8398ed}.dark{background:#121f3c;border-color:#121f3c;color:white}.intro{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:3%;padding:20px 0 12px}.intro[hidden]{display:none}.intro img{width:100%;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse closest-side,#000 62%,#000b 85%,transparent 127%);border-radius:36px}
+small,.strap{font-weight:600;font-size:12px;letter-spacing:.03em;color:var(--grey)}.kicker{text-transform:uppercase;letter-spacing:.13em;color:#2241bb;font-size:11px}.kicker:before{content:"";display:inline-block;width:8px;height:8px;margin-right:9px;background:#ff7315;border-radius:50%}
+h1{font-size:clamp(46px,5.3vw,73px);line-height:1.01;margin:18px 0 14px;max-width:14ch;letter-spacing:-.065em;font-weight:740}
+h1 span{color:var(--c)}p{margin:0;color:var(--grey);max-width:49ch;line-height:1.55}.intro p{font-size:18px;max-width:43ch}
+.strap{margin:18px 0 10px;font-size:12px;text-transform:uppercase;letter-spacing:.115em}.strap span:last-child{font-size:11px}
+#topics{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}#topics button{display:grid;grid-template-columns:50px 1fr 20px;gap:2px 14px;text-align:left;padding:21px 20px;border-radius:20px;box-shadow:0 6px 22px #19385e06}
+#topics button:after{content:'↗';font-size:21px;grid-area:1/3/3/4;align-self:center;color:var(--ink)}#topics svg{border-radius:16px;background:color-mix(in srgb,var(--ink) 10%,white);width:50px;padding:11px;stroke:var(--ink);fill:none;stroke-width:2.1;stroke-linejoin:round;stroke-linecap:round;grid-area:1/1/3/2;align-self:center}
+#topics b{font-size:21px;letter-spacing:-.045em}#topics span{grid-column:2;font-weight:430;color:var(--grey);font-size:14px}#topics button:hover,#topics button.chosen{border-color:var(--ink);box-shadow:0 6px 20px #19385e10}
+#feed{margin:auto;max-width:860px;overflow-wrap:anywhere}article{margin:16px 0;background:white;border:1px solid var(--border);border-radius:6px 22px 22px;padding:24px;animation:enter .28s ease-out}article.me{margin:22px 0 0 auto;width:fit-content;max-width:82%;background:#11244a;border:none;color:white;padding:11px 18px;border-radius:18px 18px 4px}h2{letter-spacing:-.04em;margin:0 0 6px;font-size:26px}article p{max-width:75ch}article small{display:block;font-weight:420;margin-top:9px;font-size:13px}.actions{justify-content:flex-start;flex-wrap:wrap;margin-top:17px}
+.main{background:var(--c);color:white;border-color:var(--c)}form{margin:22px auto 8px;padding:10px 11px 10px 20px;border:1px solid #cfdaed;background:white;border-radius:22px;box-shadow:0 15px 45px #102a6510}form button{font-size:26px;line-height:1;padding:10px 15px;border-radius:15px}input{width:100%;min-width:0;border:0;padding:6px 2px;font-size:17px;background:transparent}input::placeholder{color:#6a7991}input:focus{outline:none}form:focus-within{border-color:var(--c)}
+details{margin-top:16px;border-top:1px solid var(--border);padding-top:14px}summary{cursor:pointer;font-weight:650;color:var(--c)}blockquote{margin:12px 0;padding:15px;background:#f4f6fa;border-radius:12px;white-space:pre-wrap}
+footer{padding:16px 0 26px;font-size:13px;color:var(--grey)}footer a{border:0;padding:0;color:#2242ba;background:transparent}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:900px){main{padding:0 20px}#topics button{padding:15px 12px;gap:5px 9px;grid-template-columns:36px 1fr 15px}#topics svg{width:36px;padding:8px;border-radius:11px}#topics span{grid-column:1/4}#topics b{font-size:18px}}
+@media(max-width:670px){main{padding:0 15px}header{padding:15px 0}.row{gap:6px}header button,header a{padding:8px;font-size:12px}header strong{font-size:18px}header .mark{width:32px;height:32px;font-size:19px;border-radius:10px}.intro{display:block;position:relative;padding:25px 0 0}.intro img{position:absolute;width:31%;right:0;top:38px;pointer-events:none}.intro h1{font-size:clamp(32px,8vw,46px);max-width:70%;margin:12px 0}.intro p{font-size:15px}.strap{font-size:10px}.strap span:last-child{font-size:9px}#topics{grid-template-columns:1fr;gap:8px}#topics button{padding:11px 15px;gap:0 13px;grid-template-columns:43px 1fr 20px;border-radius:17px}#topics svg{width:43px;padding:10px}#topics span{grid-column:2;font-size:13px}form{margin-top:14px;padding:8px 9px 8px 14px}form button{font-size:20px}input{font-size:16px}article{padding:16px}footer{font-size:12px;align-items:start;flex-wrap:wrap}.actions a{font-size:13px;padding:9px 12px}}
+@media(max-width:390px){header strong{font-size:16px}header .mark{display:none}.intro img{top:53px}.strap span:last-child{display:none}}
+</style></head>
+<body><main>
+<header><div class="row"><span class="mark"><i>lh<em>.</em></i></span><strong>LeHari Chat</strong></div><div class="row"><button id="reset"></button><button id="lang"></button><a class="dark" href="https://github.com/lehari1992/lehari-chat#studio" rel="noopener noreferrer" target="_blank">Studio ↗</a></div></header>
+<div class="intro"><div><small class="kicker">LeHari · Creator tools</small><h1><b id="title"></b> <span id="accent"></span></h1><p id="lead"></p></div><img src="assets/brand.jpg" width="1536" height="1024" style="height:auto" alt=""></div>
+<div class="strap"><span id="choose"></span><span>01 &nbsp; / &nbsp; 02 &nbsp; / &nbsp; 03</span></div>
 <div id="topics"></div>
 <div role="log" aria-live="polite" id="feed"></div>
 <form><input aria-label="Keyword" maxlength="240" autocomplete="off" required><button class="main" aria-label="Send">↑</button></form>
-<footer><span id="privacy"></span><span>LeHari · 2026</span></footer>
+<footer><span id="privacy"></span><a href="https://github.com/lehari1992/lehari-chat" target="_blank" rel="noopener noreferrer">GitHub ↗</a></footer>
 </main>
 <script>
 const $=id=>document.getElementById(id),input=document.querySelector('input')
@@ -53,8 +49,8 @@ const items=[
 ['ig','instagram','reel','reels','insta','video','snimanje']],
 ['Founder','lehari-founder','M4 26H28 M6 22V15H12V22 M15 22V10H21V22 M24 22V5H28V22 M4 10L14 3','#c65012',
 ['Testiraj poslovnu ideju','Test a business idea'],
-['Provjeri ko bi platio, koliko i kako do prvog kupca.','Work out who might pay, how much and how to reach your first buyer.'],
-['Želim da prodajem [ponuda] za [cijena]. Koju pretpostavku da provjerim prvu? Osmisli sedmodnevni test i napiši poruku za pet potencijalnih kupaca.','I want to sell [offer] for [price]. What should I validate first? Design a seven-day test and draft a message for five potential buyers.'],
+['Izračunaj početno ulaganje, trošak po prodaji i koliko treba da prodaš da bi bio u plusu.','Estimate startup costs, break-even volume and the time it could take to earn back your investment.'],
+['Prodajem [proizvod] za [cijena]. Početno ulaganje je [iznos], trošak po prodaji je [iznos], a fiksni troškovi su [iznos] mjesečno. Uporedi [obim A] i [obim B]. Koliko prodaja pokriva troškove i kad vraćam uloženo?','I sell [product] for [price]. Startup costs are [amount], variable costs are [amount] per unit and monthly overhead is [amount]. Compare [volume A] and [volume B]. How many sales cover my costs and when do I recover the initial outlay?'],
 ['founder','biznis','business','startup','ideja','prodaja','sales','offer','ponuda']],
 ['SEO','lehari-seo','M21 21L29 29 M24 14A10 10 0 1 1 4 14A10 10 0 1 1 24 14 M9 16L13 12L16 15L20 10','#008169',
 ['Poboljšaj vidljivost sajta','Improve search visibility'],
@@ -70,6 +66,8 @@ function reply(q,scroll=true){
  let matches=items.filter(x=>x[7].some(w=>words.includes(w)))
  if(!matches.length&&last&&words.some(w=>['install','instalacija','preuzmi','download','prompt'].includes(w)))matches=[last]
  const feed=$('feed')
+ document.querySelector('.intro').hidden=true
+ Array.from($('topics').children).forEach((b,i)=>b.classList.toggle('chosen',matches.includes(items[i])))
  add(feed,'article',q,'me')
  if(!matches.length)add(feed,'article',t('Mogu ti pomoći oko tri teme. Napiši IG, Founder ili SEO.','I can help with three topics. Type IG, Founder or SEO.'))
  for(const x of matches){
@@ -77,9 +75,10 @@ function reply(q,scroll=true){
  const a=add(feed,'article',''),repo=base+x[1],ig=x===items[0]
  add(a,'h2','LeHari '+x[0]);add(a,'p',x[5][+en])
  const box=add(a,'div','','actions')
- link(box,ig?t('ChatGPT · preuzmi ZIP ↓','ChatGPT · get ZIP ↓'):t('Codex · preuzmi ZIP ↓','Codex · get ZIP ↓'),ig?'https://raw.githubusercontent.com/lehari1992/instagram-agent-codex/main/downloads/LeHari-IG-ChatGPT-1.7.zip':repo+'/archive/refs/heads/main.zip','main')
+ if(x[0]==='Founder')link(box,t('Codex · preuzmi paket ↓','Codex · download package ↓'),repo+'/releases/download/v1.0.0/lehari-founder-v1.0.0.tar.gz','main')
+ else link(box,ig?t('ChatGPT · preuzmi ZIP ↓','ChatGPT · get ZIP ↓'):t('Codex · preuzmi ZIP ↓','Codex · get ZIP ↓'),ig?'https://raw.githubusercontent.com/lehari1992/instagram-agent-codex/main/downloads/LeHari-IG-ChatGPT-1.7.zip':repo+'/archive/refs/heads/main.zip','main')
  link(box,t('Uputstvo ↗','Setup guide ↗'),repo+'#readme')
- add(a,'small',ig?t('U ChatGPT-u koristi Skills → Add → Upload ako je dostupno.','Use Skills → Add → Upload in ChatGPT where available.'):t('Raspakuj ZIP i prati Codex uputstvo u README fajlu.','Unzip and follow the Codex steps in the README.'))
+ add(a,'small',ig?t('U ChatGPT-u koristi Skills → Add → Upload ako je dostupno.','Use Skills → Add → Upload in ChatGPT where available.'):t('Raspakuj paket i prati Codex uputstvo u README fajlu.','Extract and follow the Codex steps in the README.'))
  const det=add(a,'details','');add(det,'summary',t('Prvi upit za kopiranje','Your first prompt'));const prompt=add(det,'blockquote',x[6][+en])
  const copy=add(det,'button',t('Kopiraj','Copy'));copy.onclick=async()=>{try{await navigator.clipboard.writeText(prompt.textContent);copy.textContent=t('Kopirano','Copied')}catch{window.getSelection().selectAllChildren(prompt);copy.textContent=t('Pritisni Ctrl/Cmd + C','Press Ctrl/Cmd + C')}}
  }
@@ -87,10 +86,15 @@ function reply(q,scroll=true){
 }
 function start(){
  document.documentElement.lang=en?'en':'sr-Latn';$('lang').textContent=t('EN','ME');$('reset').textContent=t('Početak','Reset')
- $('title').textContent=t('Šta želiš da pokreneš?','What are you working on?')
- $('lead').textContent=t('Izaberi alat ili upiši ključnu riječ iz objave. Preuzimanje je besplatno.','Pick a free tool or enter the keyword from my post.')
+ document.querySelector('.intro').hidden=false
+ $('title').textContent=t('Šta želiš da','What will you')
+ $('accent').textContent=t('napraviš?','create next?')
+ $('choose').textContent=t('Izaberi besplatan alat','Choose a free tool')
+ input.setAttribute('aria-label',t('Ključna riječ','Keyword'))
+ document.querySelector('form button').setAttribute('aria-label',t('Pošalji','Send'))
+ $('lead').textContent=t('Snimi Reel, provjeri poslovnu ideju ili poboljšaj sajt. Dobijaš alat, uputstvo i prvi upit.','Film a Reel, test a business idea or improve your site. Get the tool, setup guide and a prompt to start with.')
  $('privacy').textContent=t('Bot na ključne riječi · Poruke ostaju u ovom prozoru.','Keyword bot · Messages stay in this window.')
- input.placeholder=t('Npr. Pošalji mi IG','Try “Send me IG”');input.value='';last=null;$('feed').replaceChildren();$('topics').replaceChildren()
+ input.placeholder=t('Upiši IG, Founder ili SEO…','Type IG, Founder or SEO…');input.value='';last=null;$('feed').replaceChildren();$('topics').replaceChildren()
  for(const x of items){
  const b=add($('topics'),'button','');b.style.setProperty('--ink',x[3])
  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path')
@@ -102,5 +106,5 @@ $('lang').onclick=()=>{const prev=last;en=!en;start();if(prev)reply(prev[0])}
 $('reset').onclick=()=>{start();input.focus()}
 document.querySelector('form').onsubmit=e=>{e.preventDefault();const q=input.value.trim();input.value='';if(q)reply(q)}
 start()
-const requested=items.find(x=>x[0].toLowerCase()===params.get('tool')?.toLowerCase());if(requested){reply(requested[0],false);document.querySelector('.intro').hidden=true;$('reset').addEventListener('click',()=>document.querySelector('.intro').hidden=false)}
+const requested=items.find(x=>x[0].toLowerCase()===params.get('tool')?.toLowerCase());if(requested)reply(requested[0],false)
 </script></html>
