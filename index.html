@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="sr-Latn">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>LeHari Chat · IG / Founder / SEO</title>
+<meta name="description" content="Get Haris Memić’s free Instagram, business and SEO tools. Pick a topic for the download, instructions and your first prompt.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 0 0,#dce6ff,transparent 50%),#f6f5f1;color:#13233e;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:780px;margin:auto;padding:20px clamp(12px,4vw,34px);min-height:100svh;display:flex;flex-direction:column}
+header,footer,form,.row,.actions{display:flex;align-items:center;gap:10px}header,footer{justify-content:space-between}header{padding-bottom:22px}strong{font-size:22px;letter-spacing:-1px}
+.logo{background:#143dce;color:white;font-size:20px;font-weight:800;letter-spacing:-2px;border-radius:13px;padding:6px 11px}
+button,a,input{font:inherit;color:inherit}button,a{display:inline-flex;align-items:center;justify-content:center;border-radius:14px;background:white;padding:10px 14px;border:1px solid #d4ddee;cursor:pointer;text-decoration:none;font-weight:550;min-height:44px}
+button:hover,a:hover{border-color:#1841d6;color:#1539be}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ff9950;outline-offset:2px}
+#lang,#reset{background:transparent;font-size:14px;border:0;padding:6px 9px}
+.intro{padding:5vh 0 24px}h1{font-size:clamp(34px,6vw,52px);letter-spacing:-.055em;line-height:1.07;margin:12px 0}p{margin:8px 0 14px}small,footer{font-size:13px;color:#495d78}.intro small{font-weight:650;letter-spacing:.1em}
+#topics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#topics button{display:grid;text-align:left;justify-content:stretch;padding:16px;gap:8px;border-radius:20px}
+#topics b{font-size:19px;letter-spacing:-.5px}#topics span{color:#435576;font-weight:400;font-size:14px}
+#topics svg{width:32px;height:32px;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#feed{margin:8px 0 14px}article{padding:18px 20px;border:1px solid #dfe6ef;background:white;border-radius:6px 22px 22px 22px;max-width:96%;margin:14px 0;overflow-wrap:anywhere;animation:pop .28s ease-out}
+.me{width:fit-content;background:#1b3fc3;border:0;color:white;margin-left:auto;border-radius:22px 22px 6px 22px;padding:9px 17px}
+h2{margin:0;font-size:24px;letter-spacing:-.7px}
+.actions{flex-wrap:wrap;margin:10px 0}.main{background:#153ed0;color:white;border:0}.main:hover{background:#092caa;color:white}
+blockquote{background:#f3f6fb;margin:12px 0;border-left:3px solid #ff8745;padding:12px 16px;border-radius:0 10px 10px 0}
+summary{cursor:pointer;font-weight:600;padding:8px 0}
+form{padding:8px;background:white;border:1px solid #d7deea;border-radius:20px;box-shadow:0 10px 28px #0a2f7910;margin-top:auto}
+input{min-width:0;flex:1;background:none;border:none;padding:10px}form button{font-size:22px;width:48px;height:48px}footer{padding:10px 0;flex-wrap:wrap}
+@keyframes pop{from{opacity:.25;transform:translateY(6px)}}
+@media(max-width:540px){.intro{padding-top:8px}#topics{grid-template-columns:1fr}#topics button{grid-template-columns:36px 1fr;padding:10px 14px;gap:0 8px}#topics svg{grid-row:span 2;align-self:center}article{max-width:100%;padding:14px}.actions>*{flex:1 1 auto;font-size:14px}}
+@media(prefers-reduced-motion:reduce){article{animation:none}}
+</style>
+<main>
+<header><div class="row"><span class="logo">LH</span><strong>LeHari Chat</strong></div><div class="row"><button id="reset"></button><button id="lang"></button></div></header>
+<div class="intro"><small>HARIS MEMIĆ　 /　 SHENZHEN</small><h1 id="title"></h1><p id="lead"></p></div>
+<div id="topics"></div>
+<div role="log" aria-live="polite" id="feed"></div>
+<form><input aria-label="Keyword" maxlength="240" autocomplete="off" required><button class="main" aria-label="Send">↑</button></form>
+<footer><span id="privacy"></span><span>LeHari · 2026</span></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),input=document.querySelector('input')
+const params=new URLSearchParams(location.search)
+let en=params.get('lang')==='en'||(params.get('lang')!=='me'&&!/^(sr|bs|hr|cnr|me)\b/i.test(navigator.language))
+const t=(a,b)=>en?b:a
+const items=[
+['IG','instagram-agent-codex','M5 3H27V29H5Z M5 10H27 M11 3L15 10 M19 3L23 10 M13 15L21 19L13 23Z','#1449de',
+['Osmisli sljedeći Reel','Plan your next Reel'],
+['Odaberi temu, napiši uvod i isplaniraj kadrove. Za privatnu statistiku treba tvoj izvoz ili Meta pristup.','Choose a topic, write a hook and plan your shots. Private metrics require your export or Meta access.'],
+['Bavim se [posao]. Moji kupci su [publika]. Predloži jedan Reel koji mogu snimiti za 30 minuta, tri uvoda i kadar za svaku rečenicu.','I run [business] for [audience]. Plan one Reel I can shoot in 30 minutes. Give me three hooks and a shot for each line.'],
+['ig','instagram','reel','reels','insta','video','snimanje']],
+['Founder','lehari-founder','M4 26H28 M6 22V15H12V22 M15 22V10H21V22 M24 22V5H28V22 M4 10L14 3','#c65012',
+['Testiraj poslovnu ideju','Test a business idea'],
+['Provjeri ko bi platio, koliko i kako do prvog kupca.','Work out who might pay, how much and how to reach your first buyer.'],
+['Želim da prodajem [ponuda] za [cijena]. Koju pretpostavku da provjerim prvu? Osmisli sedmodnevni test i napiši poruku za pet potencijalnih kupaca.','I want to sell [offer] for [price]. What should I validate first? Design a seven-day test and draft a message for five potential buyers.'],
+['founder','biznis','business','startup','ideja','prodaja','sales','offer','ponuda']],
+['SEO','lehari-seo','M21 21L29 29 M24 14A10 10 0 1 1 4 14A10 10 0 1 1 24 14 M9 16L13 12L16 15L20 10','#008169',
+['Poboljšaj vidljivost sajta','Improve search visibility'],
+['Pronađi prepreke na sajtu i izaberi šta prvo da popraviš.','Spot obstacles on your website and decide what to fix first.'],
+['Pregledaj [URL] za tržište [zemlja]. Navedi tri konkretne izmjene, dokaze za svaku i kako ću za 30 dana provjeriti rezultat.','Review [URL] for [country]. Give me three concrete fixes with evidence and a way to check each result in 30 days.'],
+['seo','google','website','sajt','site','search','pretraga']]]
+const base='https://github.com/lehari1992/'
+function add(el,tag,text,cls=''){const a=document.createElement(tag);a.textContent=text;a.className=cls;el.append(a);return a}
+function link(el,label,url,cls){const a=add(el,'a',label,cls);a.href=url;a.target='_blank';a.rel='noopener noreferrer'}
+let last
+function reply(q,scroll=true){
+ const words=q.normalize('NFKC').toLowerCase().match(/[\p{L}\p{N}_]+/gu)||[]
+ let matches=items.filter(x=>x[7].some(w=>words.includes(w)))
+ if(!matches.length&&last&&words.some(w=>['install','instalacija','preuzmi','download','prompt'].includes(w)))matches=[last]
+ const feed=$('feed')
+ add(feed,'article',q,'me')
+ if(!matches.length)add(feed,'article',t('Mogu ti pomoći oko tri teme. Napiši IG, Founder ili SEO.','I can help with three topics. Type IG, Founder or SEO.'))
+ for(const x of matches){
+ last=x
+ const a=add(feed,'article',''),repo=base+x[1],ig=x===items[0]
+ add(a,'h2','LeHari '+x[0]);add(a,'p',x[5][+en])
+ const box=add(a,'div','','actions')
+ link(box,ig?t('ChatGPT · preuzmi ZIP ↓','ChatGPT · get ZIP ↓'):t('Codex · preuzmi ZIP ↓','Codex · get ZIP ↓'),ig?'https://raw.githubusercontent.com/lehari1992/instagram-agent-codex/main/downloads/LeHari-IG-ChatGPT-1.7.zip':repo+'/archive/refs/heads/main.zip','main')
+ link(box,t('Uputstvo ↗','Setup guide ↗'),repo+'#readme')
+ add(a,'small',ig?t('U ChatGPT-u koristi Skills → Add → Upload ako je dostupno.','Use Skills → Add → Upload in ChatGPT where available.'):t('Raspakuj ZIP i prati Codex uputstvo u README fajlu.','Unzip and follow the Codex steps in the README.'))
+ const det=add(a,'details','');add(det,'summary',t('Prvi upit za kopiranje','Your first prompt'));const prompt=add(det,'blockquote',x[6][+en])
+ const copy=add(det,'button',t('Kopiraj','Copy'));copy.onclick=async()=>{try{await navigator.clipboard.writeText(prompt.textContent);copy.textContent=t('Kopirano','Copied')}catch{window.getSelection().selectAllChildren(prompt);copy.textContent=t('Pritisni Ctrl/Cmd + C','Press Ctrl/Cmd + C')}}
+ }
+ if(scroll)feed.lastElementChild.scrollIntoView({block:'nearest'})
+}
+function start(){
+ document.documentElement.lang=en?'en':'sr-Latn';$('lang').textContent=t('EN','ME');$('reset').textContent=t('Početak','Reset')
+ $('title').textContent=t('Šta želiš da pokreneš?','What are you working on?')
+ $('lead').textContent=t('Izaberi alat ili upiši ključnu riječ iz objave. Preuzimanje je besplatno.','Pick a free tool or enter the keyword from my post.')
+ $('privacy').textContent=t('Bot na ključne riječi · Poruke ostaju u ovom prozoru.','Keyword bot · Messages stay in this window.')
+ input.placeholder=t('Npr. Pošalji mi IG','Try “Send me IG”');input.value='';last=null;$('feed').replaceChildren();$('topics').replaceChildren()
+ for(const x of items){
+ const b=add($('topics'),'button','');b.style.setProperty('--ink',x[3])
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path')
+ svg.setAttribute('viewBox','0 0 32 32');svg.setAttribute('aria-hidden','true');path.setAttribute('d',x[2]);svg.append(path);b.append(svg)
+ add(b,'b',x[0]);add(b,'span',x[4][+en]);b.onclick=()=>reply(x[0])
+ }
+}
+$('lang').onclick=()=>{const prev=last;en=!en;start();if(prev)reply(prev[0])}
+$('reset').onclick=()=>{start();input.focus()}
+document.querySelector('form').onsubmit=e=>{e.preventDefault();const q=input.value.trim();input.value='';if(q)reply(q)}
+start()
+const requested=items.find(x=>x[0].toLowerCase()===params.get('tool')?.toLowerCase());if(requested){reply(requested[0],false);document.querySelector('.intro').hidden=true;$('reset').addEventListener('click',()=>document.querySelector('.intro').hidden=false)}
+</script></html>
