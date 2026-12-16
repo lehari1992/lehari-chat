@@ -1,0 +1,5 @@
+[
+  {"channel":"Instagram","type":"comment","name":"Ana Demo","actor":"test-001","post":"primjer-1","sourceId":"red-1","text":"Može LEHARI IG?"},
+  {"channel":"Facebook","type":"dm","name":"Ivan Demo","actor":"test-002","sourceId":"red-2","text":"LeHari Founder"},
+  {"channel":"LinkedIn","type":"comment","name":"Sara Demo","actor":"test-003","post":"primjer-2","sourceId":"red-3","text":"LeHari SEO"}
+]

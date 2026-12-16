@@ -1,0 +1,614 @@
+<!doctype html><html lang="sr-Latn"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="voice-key" content="@@VOICE@@"><title>LeHari Chat · Teleprompter</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142647;background:#f4f5f8;font:16px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif;--blue:#244fd8;--rust:#b53f15;--line:#dce2ed;--grey:#576680;font-variant-numeric:tabular-nums}button,select,input{font:inherit;color:inherit;cursor:pointer}button,select{background:white;border:1px solid var(--line);padding:10px 14px;border-radius:11px;font-weight:600;font-size:14px}button:hover,select:hover{border-color:#7496ff}button[aria-pressed=true],.primary{background:var(--blue);border-color:var(--blue);color:#fff}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #fc966c;outline-offset:2px}
+main{max-width:1140px;margin:auto;padding:24px clamp(14px,3vw,40px) 48px}header,.row,.split,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.split{justify-content:space-between}header{padding-bottom:18px;border-bottom:1px solid var(--line)}.logo{font-size:21px;letter-spacing:-.9px;font-weight:770}.logo b{display:inline-block;letter-spacing:-2px;border-radius:11px;background:#162747;color:white;margin-right:8px;padding:4px 11px 6px}.logo b span{color:#ff8f56}small,.muted{color:var(--grey)}.eyebrow{letter-spacing:.13em;text-transform:uppercase;font-size:11px;font-weight:750;color:var(--grey)}h1,h2,p{margin:0}h1{margin:26px 0 6px;font-size:clamp(29px,4.1vw,49px);letter-spacing:-.05em;line-height:1.06}h2{font-size:21px;letter-spacing:-.035em}#brief{max-width:740px;color:var(--grey)}[hidden]{display:none!important}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:22px}.hook{border-radius:18px;position:relative;display:flex;flex-direction:column;text-align:left;gap:10px;padding:18px;background:white}.hook b{font-size:clamp(18px,2vw,22px);letter-spacing:-.035em;line-height:1.15;max-width:26ch}.hook small{font-size:14px;line-height:1.35;font-weight:400}.hook[aria-pressed=true] small,.hook[aria-pressed=true] .eyebrow{color:#e5edff}.hook[aria-pressed=true]:after{content:'✓';position:absolute;right:15px;top:13px;font-size:20px}.box{background:white;border-radius:20px;border:1px solid var(--line);padding:clamp(15px,2vw,25px);margin-top:18px}
+#stage{background:#101e37;border-radius:20px;color:white;margin-top:18px;padding:16px 20px 18px;overflow:hidden}#stage:fullscreen{border-radius:0;display:flex;flex-direction:column;justify-content:center}#stage:fullscreen #window{height:70vh}#stage:fullscreen #roller{font-size:clamp(28px,4.7vw,74px)}#stage button,#stage select{background:#243752;border-color:#384d69;color:white}#stage button:hover{border-color:#f2f6ff}#stage button[aria-pressed=true],#stage #go{background:#c1fadb;color:#112d36}#stage #go{min-width:110px}#stage label,#clock{font-size:14px;color:#cddbf0}#window{position:relative;height:clamp(210px,33vh,370px);overflow:hidden;margin:8px auto;mask-image:linear-gradient(transparent,black 17%,black 82%,transparent)}#window:before{content:'›';position:absolute;left:0;top:50%;transform:translateY(-55%);font-size:46px;color:#ff995f}#roller{font-size:clamp(24px,3.15vw,45px);font-weight:620;text-align:center;letter-spacing:-.03em;line-height:1.14;padding:0 5%;will-change:transform}#roller p{opacity:.35;padding:.17em 0}#roller .now{opacity:1;color:white}#roller p:first-child.now{color:#ffb581}#mirrorArea.flip{transform:scaleX(-1)}#seek{width:100%;accent-color:#a8eac6;margin:0 0 12px}#speed{accent-color:#ff9d69;vertical-align:middle;width:105px}#help{margin-top:10px;text-align:center;font-size:13px}
+#calc{max-width:760px;margin:22px auto}.receipt{padding:6px 0 20px}.receipt div,.shot{display:flex;gap:15px;padding:12px 0;border-bottom:1px solid var(--line)}.receipt div{justify-content:space-between;font-size:18px}.receipt div:last-child{font-weight:750;color:var(--blue);border:0}.total{display:grid;grid-template-columns:1fr 1fr;border-radius:16px;background:#12233f;color:#fff;padding:24px;margin:18px 0;gap:16px}.total strong{display:block;font-size:clamp(30px,5vw,60px);line-height:1.12;letter-spacing:-.055em}.total span{color:#ccdaee;font-size:13px}.total #profit{color:#ffb783}#qty{width:100%;accent-color:var(--blue);margin:16px 0}#sum{font-size:18px;font-weight:650;letter-spacing:-.02em}.shot span{flex:0 0 72px;color:var(--blue);font-weight:680}.shot p{color:var(--grey);margin:2px 0 0}.box h2{margin-bottom:8px}.note{white-space:pre-line}#calc small{display:block;margin-top:15px}footer{color:var(--grey);font-size:13px;margin:27px 0}
+@media(max-width:685px){main{padding-top:15px}nav{gap:5px}nav button{font-size:13px;padding:9px}.grid{grid-template-columns:1fr;gap:8px;margin-top:14px}.hook{padding:13px 15px;gap:4px;width:100%}.hook[aria-pressed=false] small{display:none}.hook b{max-width:none}#stage{padding:12px}#stage button,#stage select{padding:8px 9px;font-size:13px}#stage .row{gap:6px}#stage label{font-size:12px}#speed{width:88px}.total{padding:18px 12px;gap:9px}.shot span{flex-basis:60px;font-size:14px}.receipt div{font-size:16px}#window{height:248px}}
+
+#stage .driver{display:flex;gap:3px;padding:3px;background:#07152f;border-radius:11px}
+#stage .driver button{border:0;padding:8px 12px;background:transparent;color:#c7d6f4}
+#stage .driver button[aria-pressed=true]{background:#c1fadb;color:#112d36}
+#stage #go[aria-pressed=true]{color:#fff;background:#ab3c25;border-color:#e16b4e}
+#stage.voice #roller .now .read{color:#7ae4bb}
+#stage.voice #roller{transition:transform .16s ease-out}
+#roller p{cursor:pointer}
+#stage #prev,#stage #next{min-width:37px;padding:10px}
+#stage #go{min-width:140px}
+#sound{display:flex;align-items:center;gap:9px;font-size:14px;color:#d5e2fc;flex:1;min-width:min(100%,275px)}
+#sound:before{content:"";flex:none;width:9px;height:9px;background:#95a9cc;border-radius:50%}
+#sound[data-state=live]:before{background:#81edbc;box-shadow:0 0 0 4px #81edbc22}
+#sound[data-state=wait]:before{background:#ffd568}
+#sound[data-state=error]{color:#ffbc9c}
+#sound[data-state=error]:before{background:#ff986e}
+#rail{height:5px;flex:0 0 47px;border-radius:3px;overflow:hidden;background:#405371}
+#meter{height:100%;display:block;transform-origin:left;transform:scaleX(0);background:#81edbc}
+#offline{margin-top:12px;padding:10px 12px;background:#ffeddd;color:#884214;border-radius:10px;font-size:14px}
+#stage:fullscreen #window{flex:1 1 auto;min-height:90px}
+@media(prefers-reduced-motion:reduce){#stage.voice #roller{transition:none}}
+@media(max-width:685px){#stage #go{min-width:100px}#stage #prev,#stage #next{padding:8px;min-width:28px}#clock{font-size:12px}#sound{font-size:13px}#stage .driver button{padding:7px 9px}}
+nav{gap:5px}nav button{padding:9px 12px}#screenName{margin:18px 0 3px;font-size:clamp(24px,3vw,34px)}.hook b{font-size:clamp(17px,1.7vw,20px)}.hook{padding:15px;gap:7px}.grid{margin-top:13px}.hook small{font-weight:500}.scriptbar{margin-top:15px}.scriptbar button{padding:8px 12px}#stage{margin-top:12px}#roller p{overflow-wrap:anywhere}#roller p:not(.now){opacity:.48}
+.libraryGrid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(245px,1fr);gap:18px;align-items:start}.libTitle{margin:23px 0 6px;font-size:32px}.type{display:block;width:100%;padding:13px;margin:7px 0 14px;font:inherit;color:#132443;cursor:text;background:#fafbff;border:1px solid #cbd4e7;border-radius:12px}.type:focus{outline:2px solid var(--blue)}#scriptText{min-height:270px;resize:vertical;line-height:1.6}.libLabel{display:block;font-size:13px;font-weight:680;margin-top:14px}.editor.drag{outline:3px dashed var(--blue)}.mini{font-size:13px;color:var(--grey)}#warning{font-size:14px;color:#ab3b13;margin-top:9px}#warning:empty{display:none}#saved .item{padding:13px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.item div{margin-top:9px}.item button{font-size:13px;padding:7px 10px}.item small{display:block}.copy{white-space:pre-line}.selectedTitle{overflow-wrap:anywhere}.content{margin-top:16px}.reading{color:var(--blue);font-weight:700;font-size:14px}.receipt{padding-bottom:8px}.receipt div{padding:8px 0}#payback{padding:12px;border-radius:10px;background:#ecf2ff;color:#153888;margin-bottom:10px;font-weight:600}.editor .row button{padding:9px 12px}#shelf{max-height:565px;overflow:auto}
+@media(max-width:780px){.libraryGrid{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.hook small{display:none}.hook{width:100%;padding:10px 15px}.hook b{max-width:none}.split{gap:8px}nav{gap:4px}nav button{padding:8px;font-size:13px}.scriptbar{margin-top:10px}}
+</style></head><body>
+<main><header><div class="logo"><b>lh<span>.</span></b>LeHari Chat</div><nav aria-label="Studio"><button data-view="record" aria-pressed="true">Snimanje</button><button data-view="library" aria-pressed="false">Moje skripte</button><button data-view="calc" aria-pressed="false">Računica</button><button data-view="plan" aria-pressed="false">Plan i opis</button></nav></header>
+<section id="record"><div class="split"><h1 id="screenName" class="selectedTitle">Tri skripte za snimanje</h1><button class="primary" id="newFromStage">＋ Ubaci svoju skriptu</button></div><p id="brief" class="muted"></p><div class="grid" id="hooks"></div>
+<div class="split scriptbar"><span class="reading" id="reading"></span><div class="row"><button id="defaults" hidden>Founder skripte</button><button id="edit">Uredi kopiju</button><button id="download">Preuzmi TXT ↓</button></div></div>
+<div id="offline" hidden>Za praćenje glasa pokreni Prati-glas.command iz foldera LeHari-Founder-Reel. Ako Studio već radi, izaberi „Glas“. Tempo radi i bez servera.</div>
+<div id="stage"><div class="split"><div class="row"><div class="driver"><button id="byVoice">Glas</button><button id="byTime">Tempo</button></div><select aria-label="Dio za čitanje" id="mode"><option value="full">Cijela skripta</option><option value="first">Samo uvod</option><option value="rest">Samo nastavak</option></select><span id="clock"></span></div><div class="row"><button id="mirror" aria-pressed="false">Ogledalo</button><button id="wide">Cijeli ekran</button></div></div>
+<div id="window"><div id="mirrorArea"><div id="roller"></div></div></div>
+<input type="range" aria-label="Položaj u skripti" id="seek" min="0" max="1000" value="0">
+<div class="split"><div class="row"><button id="go">▶ Pokreni</button><button id="prev" aria-label="Prethodni red">←</button><button id="next" aria-label="Sljedeći red">→</button><button id="reset">Na početak</button></div><div id="sound"><span id="rail"><i id="meter"></i></span><span id="msg" role="status"></span></div><label id="tempo">Tempo <input id="speed" type="range" min="105" max="210" step="5" value="165"> <output id="rate">165</output> riječi/min</label></div></div>
+<p class="muted" id="help">Razmak za pauzu ili nastavak. Strelice lijevo i desno mijenjaju rečenicu. Teleprompter ne uključuje kameru.</p></section>
+<section id="library" hidden>
+<h1 class="libTitle">Moje skripte</h1>
+<p class="muted" id="storageInfo"></p>
+<div class="libraryGrid"><div id="editor" class="box editor">
+<div class="split"><h2 id="editTitle">Nova skripta</h2><div class="row"><button id="fresh">＋ Nova</button><button id="pick">Uvezi fajl ↑</button></div></div>
+<input id="choose" hidden type="file" accept=".txt,.md,.docx,.srt,.vtt">
+<label class="libLabel" for="scriptName">Naslov</label><input id="scriptName" class="type" maxlength="120" placeholder="Npr. Moja priča iz Kine">
+<label for="scriptText" class="libLabel">Tekst za čitanje</label>
+<textarea id="scriptText" class="type" placeholder="Zalijepi tekst ovdje ili prevuci TXT, DOCX, MD, SRT ili VTT fajl. Duge pasuse ću podijeliti u kratke redove za čitanje."></textarea>
+<div class="split mini"><span id="count"></span><span>Do 40.000 znakova</span></div>
+<p id="warning" role="alert"></p>
+<div class="row content"><button id="save" class="primary">Sačuvaj i učitaj</button><button id="once">Čitaj bez čuvanja</button><button id="duplicate" hidden>Sačuvaj kopiju</button></div>
+<p class="mini content">Za poseban uvod napiši ga u prvi red. Prazni redovi se preskaču. Kod titlova uvozimo samo tekst.</p>
+</div>
+<div class="box" id="saved"><div class="split"><h2>Sačuvane skripte</h2><button id="archiveTab">Arhiva</button></div><div id="shelf"></div></div></div></section>
+<section id="calc" class="box" hidden><h2>Koliko ostaje po boci?</h2><p id="scenario" class="muted"></p><div class="row content"><button data-price="30">30 €</button><button data-price="29">29 €</button><button data-price="27">27 €</button></div>
+<div class="receipt"><div><span>Fabrika</span><b>−10 €</b></div><div><span>Prevoz i uvoz</span><b>−5 €</b></div><div><span>Reklama</span><b>−8 €</b></div><div><span>Pakovanje i dostava</span><b>−4 €</b></div><div><span>Za pokriće fiksnih troškova po boci</span><b id="margin"></b></div></div>
+<div class="split"><h2 id="units"></h2><div class="row"><button data-n="150">150</button><button data-n="200">200</button><button data-n="300">300</button><button data-n="1000">1.000</button></div></div>
+<input type="range" min="0" max="1000" value="200" id="qty" aria-label="Broj prodatih boca mjesečno">
+<p id="sum"></p><div class="total" aria-live="polite"><div><span>Mjesečni promet</span><strong id="rev"></strong></div><div><span>Rezultat prije poreza</span><strong id="profit"></strong></div></div><p id="payback"></p>
+<details id="stock"><summary>Zašto prije prodaje treba 5.700 €?</summary><p>300 boca × (10 € + 5 €) = 4.500 € za robu s uvozom. Uz 1.200 € za pripremu, ukupno 5.700 €. Reklame, dostava i mjesečni troškovi dolaze posebno. Trošak zaliha se svakoj prodatoj boci računa samo jednom.</p></details><small id="notes"></small></section>
+<section id="plan" hidden><div class="box"><h2 id="planTitle"></h2><div id="shots"></div></div>
+<div class="box"><h2>Šta da pitaš Founder</h2><p class="note" id="promptText"></p></div>
+<div class="box"><h2>Opis objave</h2><p class="note" id="caption"></p></div><div class="box"><h2>Poređenje nakon 72 sata</h2><p>Uporedi koliko gledalaca ostane poslije tri sekunde, prosječno vrijeme gledanja i broj različitih ljudi koji napišu LEHARI FOUNDER na 1.000 pregleda. Ovo su tri različita videa. Za test samo uvoda izaberi istu skriptu i zamijeni prvi red u kopiji.</p></div></section>
+<footer>LeHari Chat &nbsp; / &nbsp; Teleprompter &nbsp; · &nbsp; Lokalno na ovom uređaju</footer>
+</main><script>
+const data={"takes": [{"title": "Glavni Reel", "topic": "Promet i zarada", "hook": "Šest hiljada eura prometa. A zarada? Nula.", "hint": "Okreni papir sa 6.000 € na stranu gdje piše 0 €.", "text": "Šest hiljada eura prometa. A zarada? Nula.\n\nEvo ti primjer.\nOvu bocu u Kini platiš deset eura,\na kod nas je prodaš za trideset.\nI veliš, dobar sam dvadeset eura po komadu.\n\nČekaj malo. Kako je boca došla do tebe?\nPrevoz i uvoz još pet eura.\nKoliko te koštalo da nađeš kupca?\nOsam eura za reklamu.\nPakovanje i dostava još četiri.\n\nOd onih dvadeset ostala su ti tri eura.\nA kirija i ostali fiksni troškovi?\nRecimo da su šeststo eura mjesečno.\n\nZnači, prodaš dvjesta boca,\nnapraviš šest hiljada eura prometa\ni tek si pokrio troškove.\n\nZato sam napravio LeHari Founder,\nbesplatan dodatak za Codex.\nUneseš koliko ulažeš na početku,\nkoliko te košta svaka prodaja\ni pitaš ga koliko boca dnevno\nmoraš da prodaš da pokriješ troškove.\n\nAko radiš dvadeset dana mjesečno,\nto ti je deset boca dnevno.\nA šta ako možeš da prodaš petnaest?\n\nTo je trista boca mjesečno,\nostaje ti trista eura prije poreza.\nAko su te uzorci, fotografije i sajt\nkoštali hiljadu dvjesta eura,\ntreba ti četiri mjeseca da vratiš taj novac.\n\nE, tek sad znaš gdje si.\nNapiši LEHARI FOUNDER u komentar\ni poslaću ti link.", "plan": [["00–03", "Promet i zarada", "Na „nula“ okreni papir. Utišaj muziku na trenutak."], ["03–22", "Šta ostaje od 30 €?", "Prinesi bocu kameri. Uz svaki iznos skini jednu naljepnicu. Prikaži 30 − 10 − 5 − 8 − 4 = 3 €."], ["22–35", "Gdje je nestalo 6.000 €?", "Pokaži 200 boca u Računici. Zadrži 0 € dok ne završiš rečenicu."], ["35–50", "Pitanje za Founder", "Prikaži upit i u krupnom kadru zaokruži 10 boca dnevno."], ["50–65", "Povrat ulaganja", "Promijeni 200 na 300 boca. Prikaži 300 € mjesečno i četiri mjeseca do povrata 1.200 €."], ["65–69", "Poziv", "Pogled u kameru. Na ekranu ostavi LEHARI FOUNDER."]], "caption": "Možeš da prodaš 200 komada i da na kraju mjeseca budeš na nuli. Prije prve narudžbe izračunaj koliko moraš da prodaš svakog dana.\n\nNapiši LEHARI FOUNDER u komentar i poslaću ti link za besplatan dodatak za Codex.", "prompt": "Prodajem termos boce za 30 €. Po boci plaćam 10 € fabrici, 5 € za prevoz i uvoz, 8 € za reklamu i 4 € za pakovanje i dostavu. Fiksni troškovi su 600 € mjesečno. Uzorci, fotografije i sajt koštaju 1.200 € jednokratno. Računaj prije poreza, bez PDV-a. Koliko boca dnevno treba da prodam ako radim 20 dana mjesečno? Uporedi 10 i 15 dnevno. Za koliko mjeseci vraćam 1.200 € pripreme?", "seconds": 69, "words": 189}, {"title": "Trial 1", "topic": "Prva narudžba", "hook": "Boca deset eura. Otkud onda račun od pet hiljada sedamsto?", "hint": "Na sto spusti jednu bocu i račun za 300 komada.", "text": "Boca deset eura. Otkud onda račun od pet hiljada sedamsto?\n\nRecimo da si našao fabriku u Kini.\nKažu ti, deset eura po boci.\nOdlično. Može jedna?\nMože. Ali sa tvojim logom, minimum trista.\n\nE, sad više ne pričamo o deset eura.\nSamo za robu treba ti tri hiljade.\nPrevoz i uvoz po pet eura,\nto ti je još hiljadu i po.\n\nZa uzorke, fotografije i sajt\ndodaj još hiljadu dvjesta.\nVeć si na pet hiljada sedamsto eura,\na prvu bocu još nijesi prodao.\nI tek treba da platiš reklamu.\n\nZato sam napravio LeHari Founder,\nbesplatan dodatak za Codex.\nUnesem ponudu fabrike, troškove i prodajnu cijenu.\nOnda ga pitam šta se dešava\nako prodam samo pola te narudžbe za mjesec dana.\n\nRecimo da je cijena trideset eura\ni da mi poslije svih troškova po boci\nostanu tri eura za pokriće fiksnih troškova.\n\nNa sto pedeset boca to je četiristo pedeset eura.\nA fiksni troškovi su šeststo.\nZnači, sto pedeset eura sam u minusu.\n\nI još mi pola robe stoji u magacinu.\n\nE, sad znam šta da pitam fabriku.\nMožemo li da probamo manju seriju?\n\nNapiši LEHARI FOUNDER u komentar\ni poslaću ti link.", "plan": [["00–04", "Koliko je prva narudžba?", "U jednoj ruci drži bocu, u drugoj papir sa 5.700 €."], ["04–15", "Pregovor s fabrikom", "Za „Može jedna?“ pogledaj van kadra. Presijeci na kutiju s natpisom 300 kom."], ["15–32", "Novac prije prve prodaje", "Dodaj iznose u kadru. Roba 3.000 €, prevoz i uvoz 1.500 €, priprema 1.200 €."], ["32–44", "Pitanje za Founder", "Na ekranu pokaži kako unosiš količinu i pitaš za slučaj u kojem prodaš samo polovinu."], ["44–62", "Zaliha i rezultat", "Pri 150 prodatih boca pokaži 450 € za pokriće troškova, 600 € fiksnih troškova i minus 150 €. Ostalih 150 boca je na stanju."], ["62–70", "Odluka", "Spusti kutiju. Pitaj za manju seriju i završi sa LEHARI FOUNDER."]], "caption": "Prije nego pitaš fabriku koliko košta komad, pitaj koliko komada moraš da naručiš. U ovom primjeru, razlika između ta dva pitanja vezuje hiljade eura.\n\nNapiši LEHARI FOUNDER u komentar i poslaću ti link za besplatan dodatak za Codex.", "prompt": "Prodajem termos boce za 30 €. Po boci plaćam 10 € fabrici, 5 € za prevoz i uvoz, 8 € za reklamu i 4 € za pakovanje i dostavu. Fiksni troškovi su 600 € mjesečno. Uzorci, fotografije i sajt koštaju 1.200 € jednokratno. Računaj prije poreza, bez PDV-a. Naručujem 300 boca i plaćam robu i uvoz unaprijed. Koliko mi novca treba prije prve prodaje? Izračunaj rezultat ako prvog mjeseca prodam 150 boca. Odvoji trošak prodate robe od zaliha.", "seconds": 70, "words": 192}, {"title": "Trial 2", "topic": "Popust od 10%", "hook": "Šta prvo da uvezeš iz Kine? Kalkulator.", "hint": "Izvadi kalkulator iz kutije. Zadrži ozbiljan izraz.", "text": "Šta prvo da uvezeš iz Kine? Kalkulator.\n\nEvo zašto.\nProdaješ ovu bocu za trideset eura.\nSlabo ide. Veliš, ajde da dam deset posto popusta.\n\nKoliko je to? Tri eura.\nMa, šta su tri eura?\n\nE pa, u ovom primjeru, sve što ti ostaje po boci.\n\nDeset eura je platiš u Kini,\npet te izađu prevoz i uvoz,\nosam reklama, četiri pakovanje i dostava.\nTo ti je dvadeset sedam eura.\n\nA za koliko je sad prodaješ?\nDvadeset sedam.\n\nMožeš da prodaš i hiljadu komada,\njoš ti fali šeststo eura za mjesečne troškove.\n\nZato sam napravio LeHari Founder,\nbesplatan dodatak za Codex.\nUbacim početno ulaganje i sve troškove,\npa prije nego okačim akciju uporedim dvije cijene.\n\nNa trideset eura, sa trista prodatih boca mjesečno,\nostaje mi trista eura prije poreza.\nHiljadu dvjesta eura uloženih u pripremu\nvratim za četiri mjeseca.\n\nSa ovim popustom?\nDok su troškovi isti, nikad.\n\nZato prvo pitam Founder koliko smijem\nda spustim cijenu da pokrijem troškove.\nNa trista boca, odgovor je jedan euro.\nA ja krenuo da skinem tri.\n\nNapiši LEHARI FOUNDER u komentar\ni poslaću ti link.", "plan": [["00–03", "Kalkulator", "Izvadi kalkulator iz kutije, uz kratak zvuk tastera."], ["03–15", "Tri eura", "Na cijenu od 30 € zalijepi popust od 10%. Na pitanje „Šta su tri eura?“ ostavi malu pauzu."], ["15–33", "Trošak jedne boce", "Na ekranu saberi 10 + 5 + 8 + 4. Pokaži kako se nova cijena od 27 € poklapa s troškom."], ["33–50", "Dvije cijene", "U Računici izaberi 300 boca. Promijeni 30 € na 27 €. Zadrži poređenje +300 € i −600 €."], ["50–62", "Koliki popust možeš da daš?", "Izaberi 29 €. Na 300 prodatih boca ostaje 0 €. Skini naljepnicu sa popustom."], ["62–66", "Poziv", "Vrati kalkulator u kutiju. Ispiši LEHARI FOUNDER."]], "caption": "Tri eura popusta na bocu od 30 € djeluju bezazleno. U ovom primjeru to je sve što ostaje za pokriće mjesečnih troškova.\n\nNapiši LEHARI FOUNDER u komentar i poslaću ti link za besplatan dodatak za Codex.", "prompt": "Prodajem termos boce za 30 €. Po boci plaćam 10 € fabrici, 5 € za prevoz i uvoz, 8 € za reklamu i 4 € za pakovanje i dostavu. Fiksni troškovi su 600 € mjesečno. Uzorci, fotografije i sajt koštaju 1.200 € jednokratno. Računaj prije poreza, bez PDV-a. Uporedi cijene 30 €, 29 € i 27 € za 300 prodatih boca mjesečno. Koliki je najviši popust u eurima ako želim da pokrijem sve mjesečne troškove?", "seconds": 65, "words": 180}], "notes": "Ilustrativan primjer bez PDV-a, prije poreza. Povrat se odnosi na 1.200 € jednokratne pripreme uz stalnu mjesečnu prodaju. Roba i prevoz su u trošku svake prodate boce.", "price": 30, "cost": 27, "fixed": 600, "startup": 1200};
+const el=id=>document.getElementById(id),all=q=>[...document.querySelectorAll(q)],on=(id,fn)=>el(id).onclick=fn;
+// All positions refer to *display* words. Inflected numbers have a single canonical token.
+const VoiceMatch=(()=>{
+ const ru='абвгдђежзијклљмнњопрстћуфхцчџш'.split('')
+ const lat='a b v g d dj e z z i j k l lj m n nj o p r s t c u f h c c dz s'.split(' ')
+ const alias={tri:'3',cetiri:'4',pet:'5',osam:'8',deset:'10',dvadeset:'20',trideset:'30',dvjesta:'200',dvesta:'200',dvijesto:'200',dvesto:'200',sesto:'600',seststo:'600',seststotina:'600',evra:'eura',euro:'eura',eur:'eura',evro:'eura',eure:'eura',evre:'eura',eura:'eura',tisuca:'hiljada',sto:'sta',ovde:'ovdje',mesecno:'mjesecno',faunder:'founder',faundera:'founder',foundera:'founder',kodeks:'codex',aide:'ajde',hajde:'ajde',poslacu:'poslacu',prvoj:'prvoj'}
+ function plain(s){
+  return s.toLowerCase().replace(/[а-яђјљњћџ]/g,c=>lat[ru.indexOf(c)]||c)
+   .replace(/đ/g,'dj').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+   .replace(/€/g,' eura ').replace(/(\d)[.,](?=\d{3}\b)/g,'$1').replace(/[^a-z0-9]+/g,' ').trim()
+ }
+ const word=w=>Object.hasOwn(alias,w)?alias[w]:w
+ function heard(s){
+  return plain(s).replace(/\b(?:6|sest) (?:000|hiljada|tisuca)\b/g,'6000')
+   .replace(/\b(?:sest|6) (?:sto|stotina)\b/g,'600')
+   .replace(/\b(?:dvjesta|dvesta|dvesto|dvjesto|200) (?:prvoj|prva|jedan|1)\b/g,'201')
+   .replace(/\ble (?:hari|harry)\b/g,'lehari').replace(/\bpo godi\b/g,'pogodi')
+   .replace(/\bpo (?:slacu|slat cu)\b/g,'poslacu')
+   .split(/\s+/).filter(Boolean).map(word).slice(-26)
+ }
+ function script(lines){
+  const words=[], edges=[0]
+  for(const l of lines){
+   for(const t of l.trim().split(/\s+/))words.push(word(plain(t)))
+   edges.push(words.length)
+  }
+  return {words,edges}
+ }
+ const weak=new Set('u a i da za na ti po je od sa iz ne su sam to jo s ili se ovu si te li do mi eura'.split(' '))
+ function similarity(a,b){
+  if(a===b)return weak.has(b)?0.65:2.6
+  if(!a||!b||Math.min(a.length,b.length)<4||/\d/.test(a+b))return -1
+  const limit=Math.max(a.length,b.length)>=7?2:1
+  if(Math.abs(a.length-b.length)>limit)return -1
+  let r=Array.from({length:b.length+1},(_,i)=>i)
+  for(let i=1;i<=a.length;i++){
+   const n=[i]
+   for(let j=1;j<=b.length;j++)n.push(Math.min(n[j-1]+1,r[j]+1,r[j-1]+(a[i-1]!==b[j-1])))
+   r=n
+  }
+  return r.at(-1)<=limit?1.6:-1
+ }
+ function follow(book,cursor,transcript){
+  const {words,edges}=book, sound=heard(transcript)
+  if(!sound.length||cursor>=words.length)return cursor
+  const line=edges.findLastIndex(x=>x<=cursor)
+  const low=Math.max(0,cursor-17),high=Math.min(words.length,cursor+23,edges[line+5]??words.length)
+  // Local sequence alignment tolerates filler words and partial ASR corrections.
+  // Only advance to a matched word. Silence, weak words and old audio cannot move it.
+  const zero={s:0,hits:0,anchors:0,first:0}
+  let prev=Array(high-low+1).fill(zero),best=cursor,score=0
+  for(let j=0;j<sound.length;j++){
+   const row=[zero]
+   for(let k=low;k<high;k++){
+    const i=k-low+1, sim=similarity(sound[j],words[k]),p=prev[i-1]
+    let v=zero
+    for(const g of [prev[i],row[i-1]]){
+     if(g.s-0.78>v.s)v={...g,s:g.s-0.78}
+    }
+    if(sim>0){
+     const candidate={s:p.s+sim,hits:p.hits+1,anchors:p.anchors+(sim>=1.5),first:p.hits?p.first:k}
+     if(candidate.s>=v.s)v=candidate
+     const distance=k+1-cursor, gap=Math.max(0,candidate.first-cursor)
+     const close=distance<=3 && sim>=2 && words[k].length>=5
+     const unique=sim>=2 && words[k].length>=7 && k<edges[line+1] && words.indexOf(words[k],cursor)===k
+     const trusted=candidate.hits>=2 && candidate.anchors>=1 && candidate.s>=3.12
+     const skip=gap<=4 || (candidate.anchors>=2 && candidate.hits>=3) || (gap<12 && candidate.s>=5 && candidate.anchors>=2)
+     const rank=candidate.s - 0.10*gap - 0.043*Math.max(0,distance) - 0.085*(sound.length-j-1)
+     if((close||unique||(trusted&&skip)) && rank>score){
+      best=Math.max(cursor,k+1);score=rank
+     }
+    }
+    row.push(v)
+   }
+   prev=row
+  }
+  return best
+ }
+ return {script,follow,heard}
+})()
+if(typeof module!=='undefined')module.exports=VoiceMatch
+
+// One breath per line, preserving intentional short breaks.
+const TextTools=(()=>{
+ function wrap(text){
+  const rows=[]
+  for(const line of text.split(/\r?\n/)){
+   let row=''
+   for(const w of line.trim().split(/\s+/)){
+    if(!w)continue
+    if(row && (row.length+w.length>49||row.split(' ').length>=10)){rows.push(row);row=''}
+    row+=(row?' ':'')+w
+    if(/[!?…][”"’)]?$/.test(w)||(/\.[”"’)]?$/.test(w)&&!/^\d+\.$/.test(w))||(/[,;]$/.test(w)&&row.length>=26)){
+     rows.push(row);row=''
+    }
+   }
+   if(row)rows.push(row)
+  }
+  return rows.filter(r=>/[\p{L}\p{N}]/u.test(r))
+ }
+ function clean(s,ext){
+   let str=s.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n')
+   if(str.includes('\0'))throw Error('Pošalji tekstualni fajl u UTF-8 formatu.')
+   if(['vtt','srt'].includes(ext)){
+    str=str.split(/\n[ \t]*\n/).map(part=>{
+     const lines=part.trim().split('\n'),idx=lines.findIndex(l=>l.includes('-->'))
+     return idx<0?'':lines.slice(idx+1).join(' ').replace(/<[^>]*>/g,'').trim()
+    }).filter((t,i,a)=>t&&a[i-1]!==t).join('\n')
+   }
+   if(ext==='md')str=str.replace(/^\s{0,3}(?:#{1,6}|[*+-]|>)\s+/gm,'').replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/(?:\*\*|__|`)/g,'')
+   return str.trim()
+ }
+ async function docx(bytes){
+   // Extract only the main document, without loading external relationships or macros.
+   const v=new DataView(bytes),b=new Uint8Array(bytes),u=i=>v.getUint32(i,true),h=i=>v.getUint16(i,true)
+   const utf=new TextDecoder('utf-8',{fatal:true})
+   let end=b.length-22
+   while(end>=Math.max(0,b.length-65557)&&u(end)!==0x06054b50)end--
+   if(end<0||u(end)!==0x06054b50)throw Error('Ne mogu otvoriti ovaj DOCX. Pokušaj da zalijepiš tekst.')
+   let off=u(end+16)
+   for(let i=0;i<h(end+10);i++){
+    if(u(off)!==0x02014b50)break
+    const size=u(off+20),len=h(off+28),name=utf.decode(b.subarray(off+46,off+46+len))
+    if(name==='word/document.xml'){
+     if(h(off+8)&1||u(off+24)>4000000)throw Error('Provjeri veličinu ili zaštitu dokumenta.')
+     const local=u(off+42),start=local+30+h(local+26)+h(local+28),method=h(off+10)
+     if(u(local)!==0x04034b50||start+size>b.length||![0,8].includes(method))break
+     let stream=new Blob([b.subarray(start,start+size)]).stream()
+     if(method===8)stream=stream.pipeThrough(new DecompressionStream('deflate-raw'))
+     const pieces=[],reader=stream.getReader();let n=0
+     while(true){
+      const {done,value}=await reader.read()
+      if(done)break
+      if((n+=value.length)>4000000){reader.cancel();throw Error('Dokument je prevelik.')}
+      pieces.push(value)
+     }
+     const xml=utf.decode(await new Blob(pieces).arrayBuffer())
+     if(/<!DOCTYPE|<!ENTITY/i.test(xml))throw Error('Nepodržan dokument.')
+     const doc=new DOMParser().parseFromString(xml,'application/xml')
+     if(doc.querySelector('parsererror'))break
+     return [...doc.getElementsByTagNameNS('*','p')].map(p=>[...p.getElementsByTagNameNS('*','*')].map(a=>a.localName==='t'?a.textContent:a.localName==='br'?'\n':a.localName==='tab'?' ':'').join('')).join('\n')
+    }
+    off+=46+len+h(off+30)+h(off+32)
+   }
+   throw Error('DOCX nema čitljiv tekst. Kopiraj tekst iz dokumenta.')
+ }
+ return {wrap,clean,docx}
+})()
+if(typeof module!=='undefined')module.exports=TextTools
+
+const key=document.querySelector('meta[name=voice-key]').content
+const hosted=location.hostname==='127.0.0.1' && /^[0-9a-f]{48}$/.test(key)
+let voice=hosted, mic=null, book, voiceCursor=0, markers=[], completed=false
+let idx=0,run=false,progress=0,total=0,last=0,raf=0,nodes=[],starts=[],active=-1
+
+function status(message,state=''){
+ el('msg').textContent=message
+ el('sound').dataset.state=state
+}
+function updateButton(){
+ el('go').textContent=voice?(mic?'■ Zaustavi':completed?'↻ Ponovi glasom':'Prati moj glas'):
+  run?'Ⅱ Pauza':total>0&&progress>=total?'↻ Ponovi':'▶ Pokreni'
+ el('go').setAttribute('aria-pressed',Boolean(voice?mic:run))
+}
+function redraw(force=false){
+ const i=voice?Math.min(nodes.length-1,book.edges.findLastIndex(n=>n<=voiceCursor)):
+   Math.max(0,starts.findLastIndex(v=>v<=progress))
+ if(active!==i||force){
+  if(nodes[active])nodes[active].classList.remove('now')
+  nodes[i].classList.add('now');active=i
+  const offset=el('window').clientHeight/2-nodes[i].offsetTop-nodes[i].offsetHeight/2
+  el('roller').style.transform='translateY('+offset+'px)'
+ }
+ el('seek').value=1000*(voice?voiceCursor/book.words.length:progress/total)
+ if(voice){
+   el('clock').textContent='Red '+(i+1)+' / '+nodes.length
+   markers.forEach((s,k)=>s.classList.toggle('read',k<voiceCursor))
+ }else{
+   const sec=w=>Math.round(60*w/Number(el('speed').value))
+   el('clock').textContent=sec(progress)+' / '+sec(total)+' s'
+ }
+}
+function release(m){
+ if(!m)return
+ m.cancel.abort()
+ if(m.source)m.source.disconnect()
+ if(m.node){m.node.port.onmessage=null;m.node.disconnect()}
+ if(m.stream)for(const track of m.stream.getTracks()){track.onended=null;track.stop()}
+ if(m.ctx&&m.ctx.state!=='closed')m.ctx.close().catch(()=>{})
+ m.frames=[];m.samples=0
+}
+function pause(note,state){
+ cancelAnimationFrame(raf)
+ run=false
+ const m=mic;mic=null
+ if(m)release(m)
+ el('meter').style.transform='scaleX(0)'
+ updateButton()
+ if(voice)status(note||(completed?'Kraj teksta. Mikrofon je isključen.':m?'Pauza. Mikrofon je isključen.':'Tekst čeka tvoj glas. Mikrofon je isključen.'),state)
+}
+function clearWindow(){
+ if(!mic)return
+ mic.epoch++;mic.frames=[];mic.samples=0;mic.spoken=0;mic.quiet=0;mic.since=0;mic.dirty=false
+}
+function seekLine(i){
+ const j=Math.max(0,Math.min(nodes.length-1,i))
+ clearWindow()
+ voiceCursor=book.edges[j];completed=false
+ progress=starts[j];last=performance.now()
+ redraw(true);updateButton()
+}
+function frame(t){
+ if(!run||voice)return
+ progress=Math.min(total,progress+Math.max(0,t-last)*Number(el('speed').value)/60000)
+ last=t;redraw()
+ if(progress>=total)pause();else raf=requestAnimationFrame(frame)
+}
+async function sendPCM(m,raw){
+ const response=await fetch('/speech',{method:'POST',headers:{'Content-Type':'application/octet-stream','X-Voice':key},
+    body:raw,cache:'no-store',signal:m.cancel.signal})
+ const data=await response.json()
+ if(!response.ok)throw Error(data.error||'Osvježi stranicu.')
+ return data
+}
+function notice(m,error){
+ if(m!==mic)return
+ let msg=error.message
+ if(['NotAllowedError','SecurityError'].includes(error.name))msg='Mikrofon nije dozvoljen. Dozvoli ga za ovu stranicu ili otvori Prati-glas.command u Downloads.'
+ else if(error.name==='NotFoundError')msg='Mikrofon nije pronađen. Provjeri ulaz zvuka na Macu.'
+ else if(error.name==='NotReadableError')msg='Mikrofon je zauzet. Zatvori drugu aplikaciju koja ga koristi.'
+ else if(error.name==='TypeError'||error.name==='AbortError')msg='Nema veze sa Studijom. Otvori Prati-glas.command i pokušaj opet.'
+ pause(msg,'error')
+}
+async function decode(m){
+ if(m.busy||mic!==m)return
+ m.busy=true
+ const epoch=m.epoch
+ const buf=new Int16Array(m.samples)
+ let offset=0
+ for(const a of m.frames){buf.set(a,offset);offset+=a.length}
+ m.since=0;m.dirty=false
+ try{
+  const result=await sendPCM(m,buf)
+  if(mic!==m||m.epoch!==epoch)return
+  if(result.busy){m.dirty=true;return}
+  const next=VoiceMatch.follow(book,voiceCursor,result.text)
+  if(next>voiceCursor){
+    voiceCursor=next;redraw();m.misses=0
+    if(next===book.words.length){completed=true;pause();return}
+  }else if(result.text)m.misses++
+  if(m.quiet<8)status(m.misses>4?'Ponovi red ili ga izaberi strelicama.':'Pratim govor · samo na ovom Macu','live')
+ }catch(e){notice(m,e)}
+ finally{buf.fill(0);m.busy=false}
+}
+function capture(m,block){
+ if(mic!==m || !m.ready)return
+ let sq=0
+ for(const s of block)sq+=s*s
+ const level=Math.sqrt(sq/block.length)/32768
+ el('meter').style.transform='scaleX('+Math.min(1,level*15)+')'
+ const speaking=level>Math.max(.004,Math.min(.024,m.noise*3.3))
+ if(!speaking)m.noise=m.noise*.95+level*.05
+ m.frames.push(block);m.samples+=block.length
+ while(m.samples>57600)m.samples-=m.frames.shift().length
+ m.since++
+ if(speaking){
+   if(m.quiet>=8)status('Pratim govor · samo na ovom Macu','live')
+   m.spoken++;m.dirty=true;m.quiet=0
+ }else{
+   m.quiet++
+   if(m.quiet===9)status('Čekam da nastaviš. Mikrofon je uključen.','live')
+ }
+ // Never advance on a timer. Submit only after voice activity, once more at a pause.
+ if(m.dirty && m.spoken>=3 && m.samples>=12800 && (m.since>=10||m.quiet>=5) && m.quiet<26)decode(m)
+ if(m.quiet===28){
+   m.frames=m.frames.slice(-4);m.samples=m.frames.length*800;m.spoken=0;m.dirty=false
+ }
+ if(m.quiet>28 && m.frames.length>4)m.samples-=m.frames.shift().length
+}
+async function listen(){
+ if(mic)return pause()
+ if(!hosted)return
+ if(!navigator.mediaDevices?.getUserMedia||!window.AudioContext||!window.AudioWorkletNode){
+   status('Ovaj prikaz nema pristup mikrofonu. Otvori Prati-glas.command iz foldera LeHari-Founder-Reel u Downloads.','error');return
+ }
+ if(completed)seekLine(0)
+ const m=mic={cancel:new AbortController(),epoch:0,frames:[],samples:0,quiet:0,spoken:0,since:0,noise:.001,misses:0}
+ updateButton()
+ status('Dozvoli mikrofon kad se pojavi pitanje.','wait')
+ try{
+   m.ctx=new AudioContext({latencyHint:'interactive'})
+   const resumed=m.ctx.resume()
+   const stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true},video:false})
+   if(mic!==m){stream.getTracks().forEach(t=>t.stop());return}
+   m.stream=stream
+   stream.getAudioTracks()[0].onended=()=>{if(mic===m)pause('Mikrofon je isključen. Pokušaj ponovo.','error')}
+   status('Pripremam lokalni model. Sačekaj zeleno svjetlo…','wait')
+   const [, ,warm]=await Promise.all([resumed,m.ctx.audioWorklet.addModule('/mic-worklet.js'),sendPCM(m,new Uint8Array(0))])
+   if(mic!==m)return
+   if(!warm.ready)throw Error('Prepoznavanje je zauzeto. Pokušaj ponovo.')
+   m.source=m.ctx.createMediaStreamSource(stream)
+   m.node=new AudioWorkletNode(m.ctx,'lehari-mic')
+   m.node.port.onmessage=e=>capture(m,e.data)
+   m.node.onprocessorerror=()=>{if(mic===m)pause('Problem s mikrofonom. Pokušaj ponovo.','error')}
+   m.source.connect(m.node);m.node.connect(m.ctx.destination)
+   m.ready=true
+   status('Slušam. Počni kad želiš.','live')
+ }catch(e){notice(m,e)}
+}
+function play(){
+ if(run||mic)return pause()
+ if(!document.fullscreenElement)el('stage').scrollIntoView({block:'center'})
+ if(voice)return listen()
+ if(progress>=total)progress=0
+ run=true;last=performance.now();updateButton();raf=requestAnimationFrame(frame)
+}
+function setText(){
+ const mode=el('mode').value,parts=mode==='full'?current.rows:mode==='first'?current.rows.slice(0,current.intro):current.rows.slice(current.intro)
+ if(!parts.length)return
+ completed=false;progress=0;pause();active=-1;starts=[];total=0;voiceCursor=0;markers=[]
+ book=VoiceMatch.script(parts)
+ el('roller').replaceChildren()
+ nodes=parts.map((t,i)=>{
+  const p=document.createElement('p')
+  for(const w of t.trim().split(/\s+/)){
+   if(p.firstChild)p.append(' ')
+   const span=document.createElement('span');span.textContent=w;p.append(span);markers.push(span)
+  }
+  p.onclick=()=>seekLine(i)
+  el('roller').append(p);starts.push(total)
+  total+=t.trim().split(/\s+/).length
+  return p
+ })
+ all('.hook').forEach((b,i)=>b.setAttribute('aria-pressed',i===idx))
+ redraw(true);updateButton()
+}
+function setDriver(value){
+ const i=Math.max(0,active)
+ pause();voice=value;completed=false
+ el('stage').classList.toggle('voice',voice)
+ el('sound').hidden=!voice;el('tempo').hidden=voice
+ el('byVoice').setAttribute('aria-pressed',voice)
+ el('byTime').setAttribute('aria-pressed',!voice)
+ el('help').textContent=voice?'Razmak uključuje i zaustavlja mikrofon. Strelicama ← i → ili klikom izaberi red. Govor se obrađuje na Macu, bez čuvanja snimka.':'Razmak za pauzu ili nastavak. Strelice lijevo i desno mijenjaju red.'
+ seekLine(i);pause()
+}
+el('mode').onchange=setText
+el('speed').oninput=e=>{el('rate').value=e.target.value;redraw()}
+el('seek').oninput=e=>{
+ clearWindow();const fraction=Number(e.target.value)/1000
+ progress=total*fraction;voiceCursor=Math.floor(book.words.length*fraction)
+ completed=voiceCursor===book.words.length
+ if(voice&&completed)pause()
+ redraw();updateButton()
+}
+on('go',play);on('reset',setText);on('mirror',()=>el('mirror').setAttribute('aria-pressed',el('mirrorArea').classList.toggle('flip')))
+on('prev',()=>seekLine(active-1));on('next',()=>seekLine(active+1))
+on('byVoice',()=>{if(hosted)setDriver(true);else if(!isCustom())location.href='http://127.0.0.1:48372/founder-reel';else el('offline').textContent='Prvo preuzmi TXT. Za Glas otvori Prati-glas.command i uvezi taj TXT u Moje skripte.'})
+on('byTime',()=>setDriver(false))
+el('offline').hidden=hosted
+if(!document.fullscreenEnabled)el('wide').hidden=true
+on('wide',()=>document.fullscreenElement?document.exitFullscreen():el('stage').requestFullscreen())
+document.onfullscreenchange=()=>{el('wide').textContent=document.fullscreenElement?'Smanji':'Cijeli ekran';redraw(true)}
+window.onresize=()=>redraw(true)
+document.onvisibilitychange=()=>{if(document.hidden)pause()}
+window.addEventListener('pagehide',()=>pause())
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey||el('record').hidden||['SELECT','INPUT','TEXTAREA'].includes(e.target.tagName))return
+ if(e.code==='Space'){e.preventDefault();if(!e.repeat)play()}
+ if(e.code==='ArrowRight'||e.code==='ArrowLeft'){e.preventDefault();seekLine(active+(e.code==='ArrowRight'?1:-1))}
+})
+
+let current,edited=null,dirty=false,archive=false,price=30
+const isCustom=()=>idx===-1
+const eur=v=>new Intl.NumberFormat('de-DE').format(v)+' €'
+const countWords=t=>t.trim().split(/\s+/).filter(Boolean).length
+const fmt=t=>Math.round(countWords(t)*60/165)+' s'
+const text=(id,value)=>el(id).textContent=value
+const make=(parent,tag,value,cls='')=>{
+ const a=document.createElement(tag);a.textContent=value;a.className=cls;parent.append(a);return a
+}
+function calc(){
+ const n=Number(el('qty').value),margin=price-data.cost,p=n*margin-data.fixed
+ text('units',n+' kom. mjesečno');text('margin',eur(margin))
+ text('sum',n+' × '+eur(margin)+' − '+eur(data.fixed)+' = '+eur(p))
+ text('rev',eur(n*price));text('profit',(p>0?'+':'')+eur(p))
+ el('profit').style.color=p>0?'#a9efc9':p<0?'#ff9a92':'#ffb783'
+ text('payback',p>0?'Povrat 1.200 € za pripremu do kraja '+Math.ceil(data.startup/p)+'. mjeseca.':'Ovim rezultatom ne vraćaš 1.200 € za pripremu.')
+ all('[data-n]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.n)===n))
+ all('[data-price]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.price)===price))
+}
+el('qty').oninput=calc
+all('[data-n]').forEach(b=>b.onclick=()=>{el('qty').value=b.dataset.n;calc()})
+all('[data-price]').forEach(b=>b.onclick=()=>{price=Number(b.dataset.price);calc()})
+function showView(id){
+ pause()
+ all('[data-view]').forEach(b=>{el(b.dataset.view).hidden=id!==b.dataset.view;b.setAttribute('aria-pressed',id===b.dataset.view)})
+ if(id==='record'&&nodes.length)redraw(true)
+ if(id==='library')refreshShelf()
+}
+function loadDoc(doc,i=-1){
+ const rows=TextTools.wrap(doc.body)
+ if(!rows.length)throw Error('Unesi tekst koji želiš da čitaš.')
+ idx=i
+ const intro=TextTools.wrap(doc.body.trim().split(/\r?\n/)[0]).length
+ current={...doc,rows,intro:intro===rows.length?1:Math.max(1,intro)}
+ el('hooks').hidden=isCustom();el('defaults').hidden=!isCustom()
+ all('[data-view]').filter(b=>['calc','plan'].includes(b.dataset.view)).forEach(b=>b.hidden=isCustom())
+ text('screenName',isCustom()?doc.title:'Tri skripte za snimanje')
+ text('brief',isCustom()?'Tekst je podijeljen u redove za čitanje. Original možeš izmijeniti u editoru.':'Izaberi cijeli video. Svaka verzija ima svoj tekst, računicu, kadrove i opis.')
+ text('reading',(isCustom()?(doc.id?'Moja skripta':'Privremeni tekst'):doc.title)+' · '+countWords(doc.body)+' riječi · oko '+fmt(doc.body))
+ text('edit',isCustom()?'Uredi tekst':'Uredi kopiju')
+ el('mode').value='full';el('mode').hidden=rows.length<2
+ showView('record');setText()
+}
+function chooseBuilt(i){
+ const t=data.takes[i]
+ loadDoc({title:t.title+' · '+t.topic,body:t.text},i)
+ text('planTitle',t.title+' · '+t.topic+' · oko '+t.seconds+' s')
+ text('caption',t.caption);text('promptText',t.prompt);text('notes',data.notes)
+ el('shots').replaceChildren()
+ t.plan.forEach(([time,h,p])=>{const a=make(el('shots'),'div','','shot');make(a,'span',time+' s');const b=make(a,'div','');make(b,'b',h);make(b,'p',p)})
+ price=[30,30,27][i];el('qty').value=[200,150,300][i];el('stock').open=i===1
+ text('scenario',t.title+' · '+t.topic);calc()
+}
+data.takes.forEach((t,i)=>{
+ const b=make(el('hooks'),'button','','hook')
+ make(b,'span','ABC'[i]+' / '+t.title+' · '+t.seconds+' s','eyebrow')
+ make(b,'b',t.hook);make(b,'small',t.hint)
+ b.onclick=()=>chooseBuilt(i)
+})
+all('[data-view]').forEach(b=>b.onclick=()=>showView(b.dataset.view))
+on('defaults',()=>chooseBuilt(0))
+on('download',()=>{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([current.body+'\n'],{type:'text/plain;charset=utf-8'}))
+ a.download=current.title.replace(/[^\p{L}\p{N}_-]+/gu,'-').slice(0,75)+'.txt'
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+})
+const backupKey='lehari.scripts.local.1'
+async function requestScript(data){
+ if(hosted){
+  let r
+  try{r=await fetch('/scripts',{method:'POST',headers:{'Content-Type':'application/json','X-Voice':key},body:JSON.stringify(data),cache:'no-store'})}catch{throw Error('Pokreni Studio i osvježi stranicu.')}
+  const result=await r.json()
+  if(!r.ok)throw Error(result.error||'Skripta nije sačuvana.')
+  return result
+ }
+ const docs=JSON.parse(localStorage.getItem(backupKey)||'[]')
+ if(data.op==='list')return docs
+ const old=docs.find(d=>d.id===data.id)
+ if(data.op==='get')return old
+ if(data.id&&(!old||old.rev!==data.rev))throw Error('Otvori posljednju verziju skripte.')
+ const d={...old,id:data.id||crypto.randomUUID(),rev:(old?.rev||0)+1,archived:0,updated:Date.now()}
+ if(data.op==='save'){d.body=data.body;d.title=data.title}
+ if(data.op==='archive')d.archived=1
+ localStorage.setItem(backupKey,JSON.stringify([d,...docs.filter(x=>x.id!==d.id)]));return d
+}
+function stats(){
+ const b=el('scriptText').value
+ text('count',countWords(b)+' riječi  ·  oko '+fmt(b)+'  ·  '+b.length.toLocaleString('de-DE')+' znakova')
+}
+function okNew(){return !dirty||confirm('Zamijeniti nesačuvani tekst u editoru?')}
+function editor(doc=null,force=false){
+ if(!force&&!okNew())return
+ edited=doc?.id?doc:null
+ el('scriptName').value=doc?.title||'';el('scriptText').value=doc?.body||''
+ text('editTitle',edited?'Uredi skriptu':'Nova skripta');text('warning','')
+ el('duplicate').hidden=!edited;dirty=false;stats();showView('library')
+}
+function warn(e){text('warning',e.message||'Provjeri tekst.')}
+function safe(fn){return async()=>{try{await fn()}catch(e){warn(e)}}}
+async function refreshShelf(){
+ const board=el('shelf');board.replaceChildren()
+ try{
+  const rows=(await requestScript({op:'list'})).filter(r=>!!r.archived===archive)
+  board.replaceChildren()
+  if(!rows.length)make(board,'p',archive?'Arhiva je prazna.':'Ovdje će biti tvoje sačuvane skripte.','mini')
+  for(const doc of rows){
+   const box=make(board,'div','','item');make(box,'b',doc.title)
+   make(box,'small',new Date(doc.updated).toLocaleDateString('sr-Latn')+' · '+(doc.chars??doc.body.length)+' znakova')
+   const row=make(box,'div','','row')
+   const open=()=>requestScript({op:'get',id:doc.id})
+   if(!archive){
+    make(row,'button','Učitaj','primary').onclick=safe(async()=>loadDoc(await open()))
+    make(row,'button','Uredi').onclick=safe(async()=>editor(await open()))
+   }
+   make(row,'button',archive?'Vrati':'Arhiviraj').onclick=safe(async()=>{
+    if(edited?.id===doc.id&&dirty){throw Error('Prvo sačuvaj svoje izmjene.')}
+    await requestScript({op:archive?'restore':'archive',id:doc.id,rev:doc.rev})
+    if(edited?.id===doc.id)editor(null,true)
+    if(current?.id===doc.id){current.id=null;current.rev=null}
+    await refreshShelf()
+   })
+  }
+ }catch(e){warn(e)}
+}
+async function apply(save,copy=false){
+ const body=el('scriptText').value.trim(),title=el('scriptName').value.trim()||body.split('\n')[0].trim().slice(0,70)
+ if(!body||!TextTools.wrap(body).length)throw Error('Zalijepi tekst ili izaberi fajl.')
+ if(body.length>40000||title.length>120)throw Error('Najviše 40.000 znakova za tekst i 120 za naslov.')
+ let doc={body,title}
+ if(save){
+  if(el('save').disabled)return
+  el('save').disabled=true
+  try{
+   doc=await requestScript({op:'save',...doc,id:copy?null:edited?.id,rev:edited?.rev})
+   edited=doc;dirty=false;el('scriptName').value=doc.title
+   text('editTitle','Uredi skriptu');el('duplicate').hidden=false
+  }finally{el('save').disabled=false}
+ }
+ text('warning','');loadDoc(doc)
+}
+async function upload(f){
+ if(!f||!okNew())return
+ const ext=f.name.split('.').pop().toLowerCase()
+ if(!['txt','md','docx','vtt','srt'].includes(ext))throw Error('Izaberi TXT, MD, DOCX, SRT ili VTT.')
+ if(f.size>(ext==='docx'?8000000:1000000))throw Error('Fajl je prevelik. Zalijepi tekst koji želiš da čitaš.')
+ const raw=ext==='docx'?await TextTools.docx(await f.arrayBuffer()):await f.text()
+ const body=TextTools.clean(raw,ext)
+ if(!body)throw Error('Nijesam našao tekst u ovom fajlu.')
+ editor({body,title:f.name.slice(0,-ext.length-1).slice(0,120)},true);dirty=true
+}
+on('pick',()=>el('choose').click())
+el('choose').onchange=safe(async()=>{const f=el('choose').files[0];el('choose').value='';await upload(f)})
+const target=el('editor')
+target.ondragover=e=>{if(e.dataTransfer.types.includes('Files')){e.preventDefault();target.classList.add('drag')}}
+target.ondragleave=()=>target.classList.remove('drag')
+target.ondrop=e=>{target.classList.remove('drag');if(e.dataTransfer.files.length){e.preventDefault();upload(e.dataTransfer.files[0]).catch(warn)}}
+for(const id of ['scriptName','scriptText'])el(id).oninput=()=>{stats();dirty=true;text('warning','')}
+on('newFromStage',()=>{if(dirty)showView('library');else editor()})
+on('edit',()=>{if(!current.id&&dirty&&el('scriptText').value.trim()===current.body)showView('library');else editor({...current,title:isCustom()?current.title:current.title+' · kopija'})})
+on('fresh',()=>editor())
+on('save',safe(()=>apply(true)))
+on('once',safe(()=>apply(false)))
+on('duplicate',safe(()=>apply(true,true)))
+on('archiveTab',()=>{archive=!archive;text('archiveTab',archive?'Aktivne':'Arhiva');refreshShelf()})
+text('storageInfo',hosted?'Zalijepi tekst ili uvezi fajl. Sačuvane skripte ostaju na ovom Macu, dostupne iz ChatGPT-a i Safarija preko lokalnog Studija.':'Otvorio si HTML fajl. Skripte se čuvaju samo u ovom pregledniku. Za glas i zajedničku biblioteku otvori Prati-glas.command.')
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}})
+stats();chooseBuilt(0);setDriver(voice)
+if(location.hash==='#scripts')showView('library')
+
+</script></body></html>
