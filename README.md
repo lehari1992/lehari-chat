@@ -2,9 +2,9 @@
 
 # LeHari Chat
 
-**A public chat for your audience. A private studio for your next Reel.**
+**LeHari Chat 2.3** · [**Install on your phone**](https://lehari1992.github.io/lehari-chat/app/) · [**Mac and Windows**](#studio)
 
-[**Open chat**](https://lehari1992.github.io/lehari-chat/?lang=en) · [**Otvori chat**](https://lehari1992.github.io/lehari-chat/?lang=me) · [**Download Studio 2.2**](https://raw.githubusercontent.com/lehari1992/lehari-chat/main/downloads/LeHari-Chat-Studio.zip) · [**Uputstvo**](studio/README.md)
+[**Open chat**](https://lehari1992.github.io/lehari-chat/?lang=en) · [**Otvori chat**](https://lehari1992.github.io/lehari-chat/?lang=me) · [**Studio source ZIP**](https://raw.githubusercontent.com/lehari1992/lehari-chat/main/downloads/LeHari-Chat-Studio.zip) · [**Uputstvo**](studio/README.md)
 
 [![LeHari Chat with three tools and a keyword box](assets/chat.jpg)](https://lehari1992.github.io/lehari-chat/?lang=en)
 
@@ -30,7 +30,33 @@ The public chat uses keyword matching in the browser. It does not send typed mes
 
 ## Studio
 
-**New in 2.2** · [Open in English](http://127.0.0.1:48372/?lang=en) or [otvori na crnogorskom](http://127.0.0.1:48372/?lang=me) once Studio is running. The **EN / ME** button switches all seven sections, the script editor, calculator, shot plans and three built-in scripts. Your own words, contact notes and saved rules stay as written.
+### Start in under a minute
+
+| Where | Get started |
+| :-- | :-- |
+| iPhone or Android | [Open the web app](https://lehari1992.github.io/lehari-chat/app/). Tap **Install** for device instructions. |
+| Mac, Apple silicon or Intel | [LeHari-Chat-Mac.zip](https://raw.githubusercontent.com/lehari1992/lehari-chat/main/downloads/LeHari-Chat-Mac.zip) · Extract and open **LeHari Chat**. |
+| Windows x64 | [LeHari-Chat-Windows.zip](https://raw.githubusercontent.com/lehari1992/lehari-chat/main/downloads/LeHari-Chat-Windows.zip) · Extract and open **LeHari Chat.exe**. |
+| ChatGPT | [LeHari-Chat-Skill.zip](https://raw.githubusercontent.com/lehari1992/lehari-chat/main/downloads/LeHari-Chat-Skill.zip) · In accounts with Skills use Add → Upload. |
+| Codex or Claude Code | In Studio choose **Set up an assistant** and install the local skill. Start a fresh session with `$lehari-chat` in Codex or `/lehari-chat` in Claude Code. |
+
+Desktop previews use a local ad hoc signature on Mac and no publisher signature on Windows. Your OS may block opening the package. Use the web version or reviewed source if your computer requires verified software. The launcher tries to place an icon on your Desktop. It uses Node.js 24 or downloads a pinned runtime verified by SHA-256. No Docker is required. Voice following is optional and requires a local model.
+
+On startup the launcher checks GitHub for a signed Studio ZIP and stages verified updates. To apply an update, save work, select **Studio → Check installation → Stop local server**, then reopen the app. Closing a browser tab does not stop the server. A runtime or launcher upgrade requires a new desktop package. [Launcher details](desktop/README.md)
+
+### Take it with you
+
+[<img src="assets/phone.png" width="150" alt="Scan to open mobile LeHari Chat">](https://lehari1992.github.io/lehari-chat/app/)
+
+On iPhone use Safari → Share → Add to Home Screen. On Android use Chrome → Add to Home screen → Install. After the first online load, reopen from the icon. Save replies, create a keyword rule, or read a script with a continuous speed control. Web updates apply after closing all open app tabs and reopening. External links need an internet connection.
+
+The phone and the desktop keep separate local data. Copy or share only what you choose. ChatGPT and Claude web open separately for manual prompt handoff. Nothing is sent automatically. [Privacy and support](https://lehari1992.github.io/lehari-chat/app/privacy.html) · [iOS and Android source projects](downloads/LeHari-Mobile-Source.zip). Store builds are previews pending signing, device tests and review.
+
+**Na telefonu** otvori [LeHari Chat](https://lehari1992.github.io/lehari-chat/app/?lang=me) pa dodirni **Instaliraj**. Za računar raspakuj svoj ZIP i pokreni LeHari Chat. Dugme **Studio** otvara pomoćnika za prvo pokretanje i QR kod. U chatu probaj **Founder**. Dobijeni nacrt pregledaš prije dijeljenja.
+
+### Desktop features
+
+**English and Montenegrin** · [Open in English](http://127.0.0.1:48372/?lang=en) or [otvori na crnogorskom](http://127.0.0.1:48372/?lang=me) once Studio is running. The **EN / ME** button switches all seven sections, the script editor, calculator, shot plans and three built-in scripts. Your own words, contact notes and saved rules stay as written.
 
 The teleprompter now moves continuously as you read. **Tempo** follows your selected pace. **Voice** follows recognized words and holds during silence. Set the spoken language independently of the menus. Read the [bilingual guide](studio/README.md) for controls and draft examples.
 
@@ -38,7 +64,7 @@ The teleprompter now moves continuously as you read. **Tempo** follows your sele
 
 ![Studio dashboard with example contacts, rule states, an inbox count and channel breakdown](assets/desk.jpg)
 
-### Start locally
+### Start from source
 
 Download [LeHari-Chat-Studio.zip](https://raw.githubusercontent.com/lehari1992/lehari-chat/main/downloads/LeHari-Chat-Studio.zip), extract it and open the extracted folder in a terminal. With [Node.js 24](https://nodejs.org/) installed, run the following command.
 

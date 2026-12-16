@@ -28,13 +28,13 @@ footer{padding:16px 0 26px;font-size:13px;color:var(--grey)}footer a{border:0;pa
 @media(max-width:390px){header strong{font-size:16px}header .mark{display:none}.intro img{top:53px}.strap span:last-child{display:none}}
 </style></head>
 <body><main>
-<header><div class="row"><span class="mark"><i>lh<em>.</em></i></span><strong>LeHari Chat</strong></div><div class="row"><button id="reset"></button><button id="lang"></button><a class="dark" href="https://github.com/lehari1992/lehari-chat#studio" rel="noopener noreferrer" target="_blank">Studio ↗</a></div></header>
+<header><div class="row"><span class="mark"><i>lh<em>.</em></i></span><strong>LeHari Chat</strong></div><div class="row"><button id="reset"></button><button id="lang"></button><a id="mobileLink" class="dark" href="./app/">App ↗</a></div></header>
 <div class="intro"><div><small class="kicker">LeHari · Creator tools</small><h1><b id="title"></b> <span id="accent"></span></h1><p id="lead"></p></div><img src="assets/brand.jpg" width="1536" height="1024" style="height:auto" alt=""></div>
 <div class="strap"><span id="choose"></span><span>01 &nbsp; / &nbsp; 02 &nbsp; / &nbsp; 03</span></div>
 <div id="topics"></div>
 <div role="log" aria-live="polite" id="feed"></div>
 <form><input aria-label="Keyword" maxlength="240" autocomplete="off" required><button class="main" aria-label="Send">↑</button></form>
-<footer><span id="privacy"></span><a href="https://github.com/lehari1992/lehari-chat" target="_blank" rel="noopener noreferrer">GitHub ↗</a></footer>
+<footer><a href="https://github.com/lehari1992/lehari-chat#studio">Mac / Windows ↗</a><span id="privacy"></span><a href="https://github.com/lehari1992/lehari-chat" target="_blank" rel="noopener noreferrer">GitHub ↗</a></footer>
 </main>
 <script>
 const $=id=>document.getElementById(id),input=document.querySelector('input')
@@ -85,6 +85,7 @@ function reply(q,scroll=true){
  if(scroll)feed.lastElementChild.scrollIntoView({block:'nearest'})
 }
 function start(){
+ $('mobileLink').href='./app/?lang='+t('me','en');$('mobileLink').textContent=t('Aplikacija ↗','App ↗')
  document.documentElement.lang=en?'en':'sr-Latn';$('lang').textContent=t('EN','ME');$('reset').textContent=t('Početak','Reset')
  document.querySelector('.intro').hidden=false
  $('title').textContent=t('Šta želiš da','What will you')
