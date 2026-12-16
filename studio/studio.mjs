@@ -1,3 +1,4 @@
+import {setup} from './setup.mjs'
 import {openScripts} from './scripts.mjs'
 import {createSpeech} from './speech.mjs'
 import {openStore} from './engine.mjs'
@@ -42,12 +43,14 @@ const server=createServer(async(req,res)=>{
         res.writeHead(200,{'Content-Type':'image/jpeg','Cache-Control':'private, max-age=86400'})
         return res.end(page('assets/brand.jpg'))
       }
+      if(url==='/welcome.js')return end(200,page('welcome.js'),'text/javascript')
+      if(url==='/phone.png'){res.writeHead(200,{'Content-Type':'image/png'});return res.end(page('phone.png'))}
       if(url==='/app.js')return end(200,page('app.js'),'text/javascript')
       if(url==='/style.css')return end(200,page('style.css'),'text/css')
       if(url==='/founder-reel')return end(200,page('LeHari-Founder-Reel.html').toString().replace('@@VOICE@@',voiceToken),'text/html')
       if(url==='/mic-worklet.js')return end(200,page('mic-worklet.js'),'text/javascript')
       if(url==='/resources')return end(200,page('resources.html'),'text/html')
-      if(url==='/health')return end(200,{service:'LeHari-Chat-Studio',version:'2.2-local',speech:'offline',scripts:true})
+      if(url==='/health')return end(200,{service:'LeHari-Chat-Studio',version:'2.3-local',speech:'offline',scripts:true})
       if(url==='/updates'&&req.headers['sec-fetch-site']==='same-origin'){
         res.writeHead(200,{'Content-Type':'text/event-stream'})
         res.write(': local\n\n'); clients.add(res);res.on('close',()=>clients.delete(res));return
@@ -84,6 +87,11 @@ const server=createServer(async(req,res)=>{
     let size=0,parts=[]
     for await(const b of req){size+=b.length;if(size>1500000)return end(413,{error:'Maksimalno 1,5 MB.'});parts.push(b)}
     const {op,data}=JSON.parse(Buffer.concat(parts).toString())
+    if(op==='setup'){
+      if(req.headers.origin!==site)return end(403,{error:'Local only'})
+      if(data?.action==='stop'&&process.env.LEHARI_LAUNCHER){end(200,{ok:true});setTimeout(()=>process.exit(0),200);return}
+      return end(200,setup(data?.action))
+    }
     const result=store.action(op,data)
     end(200,result)
     if(!['preview','versions','thread','state'].includes(op))for(const peer of clients)peer.write('data: refresh\n\n')

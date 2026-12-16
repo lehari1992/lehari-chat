@@ -1,4 +1,4 @@
-# LeHari Chat Studio 2.2
+# LeHari Chat Studio 2.3
 
 ## English
 
@@ -58,3 +58,9 @@ Audio ide samo na 127.0.0.1, u kratkim odsječcima u memoriji. Studio ne upisuje
 ## Lokalni Codex
 
 Iz direktorijuma aplikacije pokreni `node --test test.mjs` za testove u privremenoj bazi. CLI koristi istu bazu kao panel. `node studio.mjs cli state` prikazuje stanje, uključujući privatne podatke. Operacije preview, save, toggle, versions, import, thread, draft, person i cancel primaju JSON objekat na stdin. Za import omotaj niz događaja u objekat sa svojstvom events. Poslije CLI upisa osvježi stranicu. Nijedna operacija ne kontaktira društvenu mrežu.
+
+### Studio 2.3
+
+Open **Studio** in the toolbar for the setup wizard, skill installation, mobile QR and launcher status. Codex and Claude Code are optional local skill destinations. ChatGPT and Claude web use explicit copy and paste. No account credentials are needed by Studio. Signed app updates are staged by the launcher on server startup.
+
+Dugme **Studio** otvara podešavanja, instalaciju vještine, QR za telefon i status ažuriranja. Kopirani tekst sam pregledaš i šalješ. Prijava na društvene mreže nije potrebna.
