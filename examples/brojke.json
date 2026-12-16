@@ -1,0 +1,145 @@
+{
+  "business": "Termos boca iz Kine, ilustrativan primjer u eurima",
+  "unit": "boca",
+  "currency": "EUR",
+  "offer_id": null,
+  "price": 30.0,
+  "variable_per_unit": 27.0,
+  "contribution": 3.0,
+  "contribution_pct": 0.1,
+  "fixed_monthly": 600.0,
+  "startup": 1200.0,
+  "plan_per_day": 15.0,
+  "margin_at_plan": 0.03333333333333333,
+  "breakeven_per_day": 10.0,
+  "capacity_per_day": null,
+  "over_capacity_months": [],
+  "year1_revenue": 108000.0,
+  "year1_profit": 3600.0,
+  "year1_after_startup": 2400.0,
+  "payback_month": 4,
+  "cash_needed": 1200.0,
+  "months": [
+    {
+      "month": 1,
+      "per_day": 15.0,
+      "units": 300.0,
+      "revenue": 9000.0,
+      "variable": 8100.0,
+      "fixed": 600.0,
+      "profit": 300.0,
+      "cumulative": -900.0
+    },
+    {
+      "month": 2,
+      "per_day": 15.0,
+      "units": 300.0,
+      "revenue": 9000.0,
+      "variable": 8100.0,
+      "fixed": 600.0,
+      "profit": 300.0,
+      "cumulative": -600.0
+    },
+    {
+      "month": 3,
+      "per_day": 15.0,
+      "units": 300.0,
+      "revenue": 9000.0,
+      "variable": 8100.0,
+      "fixed": 600.0,
+      "profit": 300.0,
+      "cumulative": -300.0
+    },
+    {
+      "month": 4,
+      "per_day": 15.0,
+      "units": 300.0,
+      "revenue": 9000.0,
+      "variable": 8100.0,
+      "fixed": 600.0,
+      "profit": 300.0,
+      "cumulative": 0.0
+    },
+    {
+      "month": 5,
+      "per_day": 15.0,
+      "units": 300.0,
+      "revenue": 9000.0,
+      "variable": 8100.0,
+      "fixed": 600.0,
+      "profit": 300.0,
+      "cumulative": 300.0
+    },
+    {
+      "month": 6,
+      "per_day": 15.0,
+      "units": 300.0,
+      "revenue": 9000.0,
+      "variable": 8100.0,
+      "fixed": 600.0,
+      "profit": 300.0,
+      "cumulative": 600.0
+    },
+    {
+      "month": 7,
+      "per_day": 15.0,
+      "units": 300.0,
+      "revenue": 9000.0,
+      "variable": 8100.0,
+      "fixed": 600.0,
+      "profit": 300.0,
+      "cumulative": 900.0
+    },
+    {
+      "month": 8,
+      "per_day": 15.0,
+      "units": 300.0,
+      "revenue": 9000.0,
+      "variable": 8100.0,
+      "fixed": 600.0,
+      "profit": 300.0,
+      "cumulative": 1200.0
+    },
+    {
+      "month": 9,
+      "per_day": 15.0,
+      "units": 300.0,
+      "revenue": 9000.0,
+      "variable": 8100.0,
+      "fixed": 600.0,
+      "profit": 300.0,
+      "cumulative": 1500.0
+    },
+    {
+      "month": 10,
+      "per_day": 15.0,
+      "units": 300.0,
+      "revenue": 9000.0,
+      "variable": 8100.0,
+      "fixed": 600.0,
+      "profit": 300.0,
+      "cumulative": 1800.0
+    },
+    {
+      "month": 11,
+      "per_day": 15.0,
+      "units": 300.0,
+      "revenue": 9000.0,
+      "variable": 8100.0,
+      "fixed": 600.0,
+      "profit": 300.0,
+      "cumulative": 2100.0
+    },
+    {
+      "month": 12,
+      "per_day": 15.0,
+      "units": 300.0,
+      "revenue": 9000.0,
+      "variable": 8100.0,
+      "fixed": 600.0,
+      "profit": 300.0,
+      "cumulative": 2400.0
+    }
+  ],
+  "flags": []
+}

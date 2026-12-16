@@ -1,0 +1,46 @@
+{
+  "currency": "EUR",
+  "business": "Termos boca iz Kine, ilustrativan primjer u eurima",
+  "unit": "boca",
+  "price": 30,
+  "variable": [
+    {
+      "label": "Boca u fabrici",
+      "cost": 10
+    },
+    {
+      "label": "Prevoz i uvozni troškovi po komadu",
+      "cost": 5
+    },
+    {
+      "label": "Reklama po prodaji",
+      "cost": 8
+    },
+    {
+      "label": "Pakovanje i dostava",
+      "cost": 4
+    }
+  ],
+  "fixed_monthly": [
+    {
+      "label": "Mjesečni fiksni troškovi",
+      "cost": 600
+    }
+  ],
+  "startup": [
+    {
+      "label": "Uzorci",
+      "cost": 200
+    },
+    {
+      "label": "Fotografije",
+      "cost": 400
+    },
+    {
+      "label": "Sajt",
+      "cost": 600
+    }
+  ],
+  "days_per_month": 20,
+  "plan_per_day": 15.0
+}
