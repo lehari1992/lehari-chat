@@ -4,7 +4,7 @@
 
 **A public chat for your audience. A private studio for your next Reel.**
 
-[**Open chat**](https://lehari1992.github.io/lehari-chat/?lang=en) · [**Otvori chat**](https://lehari1992.github.io/lehari-chat/?lang=me) · [**Download Studio 2.1**](https://raw.githubusercontent.com/lehari1992/lehari-chat/main/downloads/LeHari-Chat-Studio.zip) · [**Uputstvo**](studio/README.md)
+[**Open chat**](https://lehari1992.github.io/lehari-chat/?lang=en) · [**Otvori chat**](https://lehari1992.github.io/lehari-chat/?lang=me) · [**Download Studio 2.2**](https://raw.githubusercontent.com/lehari1992/lehari-chat/main/downloads/LeHari-Chat-Studio.zip) · [**Uputstvo**](studio/README.md)
 
 [![LeHari Chat with three tools and a keyword box](assets/chat.jpg)](https://lehari1992.github.io/lehari-chat/?lang=en)
 
@@ -30,7 +30,11 @@ The public chat uses keyword matching in the browser. It does not send typed mes
 
 ## Studio
 
-**Turn a comment into a draft you can check before sending.** Enter a comment or import a JSON file. Preview the matching rule, review the draft, tag the contact and move them through your sales board. The counts below come from fictional examples in a separate demo database.
+**New in 2.2** · [Open in English](http://127.0.0.1:48372/?lang=en) or [otvori na crnogorskom](http://127.0.0.1:48372/?lang=me) once Studio is running. The **EN / ME** button switches all seven sections, the script editor, calculator, shot plans and three built-in scripts. Your own words, contact notes and saved rules stay as written.
+
+The teleprompter now moves continuously as you read. **Tempo** follows your selected pace. **Voice** follows recognized words and holds during silence. Set the spoken language independently of the menus. Read the [bilingual guide](studio/README.md) for controls and draft examples.
+
+**Turn a comment into a draft you can check before sending.** Enter a comment or import a JSON file. Preview the matching rule, review the draft, tag the contact and move them through your sales board. The screenshots show the Montenegrin interface from version 2.1 with fictional contacts in a separate demo database.
 
 ![Studio dashboard with example contacts, rule states, an inbox count and channel breakdown](assets/desk.jpg)
 
@@ -62,7 +66,7 @@ Use **Sačuvaj i učitaj** to save and read, or **Čitaj bez čuvanja** for one 
 
 ### Three takes, three different questions
 
-Each example includes a separate script, camera plan, caption and prompt. Try changing price and monthly sales under **Računica** to see how the example changes. Times are estimates.
+Each example includes a separate script, camera plan, caption and prompt. Try changing price and monthly sales under **Računica** to see how the example changes. Times are estimates for the Montenegrin scripts. In English, each take shows its own reading time. Use Download TXT to save the currently selected version.
 
 | Take | Opening line | Duration |
 | :-- | :-- | --: |
@@ -87,7 +91,7 @@ node studio.mjs
 
 Use Python 3.11 or 3.12. Set `LEHARI_PYTHON` again when starting Studio in a new shell. If you already have the [model](https://huggingface.co/deepdml/faster-whisper-large-v3-turbo-ct2), you can skip the download and set `LEHARI_MODEL` to the absolute path of the directory containing its model and tokenizer files.
 
-Choose **Glas → Prati moj glas** and allow microphone access. For this version, speech recognition uses the Croatian language setting for the included scripts. Pause and resume naturally. Click a line to repeat it. If the in-app browser cannot access the microphone, open the same local address in Safari. Audio is processed in short chunks on the local machine. Studio does not save audio or transcripts.
+Choose **Glas → Prati moj glas** and allow microphone access. In English, choose **Voice → Follow my voice**. Select **Crnogorski** for the Croatian speech model setting or **English** for English speech. Pause and resume naturally. Click a line to repeat it. If the in-app browser cannot access the microphone, open the same local address in Safari. Audio is processed in short chunks on the local machine. Studio does not save audio or transcripts.
 
 </details>
 
