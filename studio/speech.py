@@ -18,9 +18,12 @@ def load():
             # Float32 uses Accelerate more efficiently on this Mac than CPU int8.
             model = WhisperModel(str(snapshot), device='cpu', compute_type='float32',
                                  cpu_threads=4, local_files_only=True)
-            tokenizer = Tokenizer(model.hf_tokenizer, True, language='hr', task='transcribe')
-            prompt = model.get_prompt(tokenizer, [], without_timestamps=True)
-            return model, tokenizer, prompt
+            decoders = []
+            for lang in ('hr', 'en'):
+                tokenizer = Tokenizer(model.hf_tokenizer, True, language=lang, task='transcribe')
+                prompt = model.get_prompt(tokenizer, [], without_timestamps=True)
+                decoders.append((model, tokenizer, prompt))
+            return decoders
     raise FileNotFoundError('Nema lokalnog modela Whisper large-v3-turbo.')
 
 
@@ -44,12 +47,12 @@ def transcribe(engine, raw):
 if __name__ == '__main__':
     model = load()
     print('{"ready":true}', flush=True)
-    while header := sys.stdin.buffer.read(4):
-        length, = struct.unpack('<I', header)
-        if length%2 or not 0<length<=160000:
+    while header := sys.stdin.buffer.read(5):
+        length, lang = struct.unpack('<IB', header)
+        if lang>1 or length%2 or not 0<length<=160000:
             break
         raw = sys.stdin.buffer.read(length)
         if len(raw)!=length:
             break
-        print(json.dumps({'text':transcribe(model, raw)}),flush=True)
+        print(json.dumps({'text':transcribe(model[lang], raw)}),flush=True)
         del raw

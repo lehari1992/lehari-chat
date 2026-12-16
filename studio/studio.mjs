@@ -47,7 +47,7 @@ const server=createServer(async(req,res)=>{
       if(url==='/founder-reel')return end(200,page('LeHari-Founder-Reel.html').toString().replace('@@VOICE@@',voiceToken),'text/html')
       if(url==='/mic-worklet.js')return end(200,page('mic-worklet.js'),'text/javascript')
       if(url==='/resources')return end(200,page('resources.html'),'text/html')
-      if(url==='/health')return end(200,{service:'LeHari-Chat-Studio',version:'2.1-local',speech:'offline',scripts:true})
+      if(url==='/health')return end(200,{service:'LeHari-Chat-Studio',version:'2.2-local',speech:'offline',scripts:true})
       if(url==='/updates'&&req.headers['sec-fetch-site']==='same-origin'){
         res.writeHead(200,{'Content-Type':'text/event-stream'})
         res.write(': local\n\n'); clients.add(res);res.on('close',()=>clients.delete(res));return
@@ -65,7 +65,7 @@ const server=createServer(async(req,res)=>{
         chunks.push(b)
       }
       if(len%2!==0)return end(400,{error:'Pogrešan format zvuka.'})
-      try{return end(200,await speech.recognize(Buffer.concat(chunks)))}
+      try{return end(200,await speech.recognize(Buffer.concat(chunks),req.headers['x-speech-language']))}
       catch{return end(503,{error:'Lokalni model nije dostupan. Provjeri VoiceStudio i Whisper large-v3-turbo.'})}
     }
     if(req.method==='POST' && url==='/scripts'){

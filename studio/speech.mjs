@@ -36,14 +36,14 @@ export function createSpeech(){
     })
     if(!(await read(30000)).ready)throw Error('Model nije spreman.')
   }
-  async function recognize(buf){
+  async function recognize(buf,language='hr'){
     if(busy)return {busy:true}
     busy=true
     clearTimeout(idle)
     try{
       if(!worker)await open()
       if(!buf.length)return {ready:true}
-      const n=Buffer.alloc(4);n.writeUInt32LE(buf.length)
+      const n=Buffer.alloc(5);n.writeUInt32LE(buf.length);n[4]=language==='en'?1:0
       const pending=read(10000)
       worker.stdin.write(n)
       worker.stdin.write(buf)

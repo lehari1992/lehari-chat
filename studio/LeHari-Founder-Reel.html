@@ -13,7 +13,10 @@ main{max-width:1140px;margin:auto;padding:24px clamp(14px,3vw,40px) 48px}header,
 #stage .driver button[aria-pressed=true]{background:#c1fadb;color:#112d36}
 #stage #go[aria-pressed=true]{color:#fff;background:#ab3c25;border-color:#e16b4e}
 #stage.voice #roller .now .read{color:#7ae4bb}
-#stage.voice #roller{transition:transform .16s ease-out}
+#roller{position:relative}
+#roller p{transition:opacity .36s ease,color .36s ease}
+#roller span{transition:color .22s ease}
+#roller p:first-child{color:#ffb581}
 #roller p{cursor:pointer}
 #stage #prev,#stage #next{min-width:37px;padding:10px}
 #stage #go{min-width:140px}
@@ -27,17 +30,17 @@ main{max-width:1140px;margin:auto;padding:24px clamp(14px,3vw,40px) 48px}header,
 #meter{height:100%;display:block;transform-origin:left;transform:scaleX(0);background:#81edbc}
 #offline{margin-top:12px;padding:10px 12px;background:#ffeddd;color:#884214;border-radius:10px;font-size:14px}
 #stage:fullscreen #window{flex:1 1 auto;min-height:90px}
-@media(prefers-reduced-motion:reduce){#stage.voice #roller{transition:none}}
+@media(prefers-reduced-motion:reduce){#roller p,#roller span{transition:none}}
 @media(max-width:685px){#stage #go{min-width:100px}#stage #prev,#stage #next{padding:8px;min-width:28px}#clock{font-size:12px}#sound{font-size:13px}#stage .driver button{padding:7px 9px}}
 nav{gap:5px}nav button{padding:9px 12px}#screenName{margin:18px 0 3px;font-size:clamp(24px,3vw,34px)}.hook b{font-size:clamp(17px,1.7vw,20px)}.hook{padding:15px;gap:7px}.grid{margin-top:13px}.hook small{font-weight:500}.scriptbar{margin-top:15px}.scriptbar button{padding:8px 12px}#stage{margin-top:12px}#roller p{overflow-wrap:anywhere}#roller p:not(.now){opacity:.48}
 .libraryGrid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(245px,1fr);gap:18px;align-items:start}.libTitle{margin:23px 0 6px;font-size:32px}.type{display:block;width:100%;padding:13px;margin:7px 0 14px;font:inherit;color:#132443;cursor:text;background:#fafbff;border:1px solid #cbd4e7;border-radius:12px}.type:focus{outline:2px solid var(--blue)}#scriptText{min-height:270px;resize:vertical;line-height:1.6}.libLabel{display:block;font-size:13px;font-weight:680;margin-top:14px}.editor.drag{outline:3px dashed var(--blue)}.mini{font-size:13px;color:var(--grey)}#warning{font-size:14px;color:#ab3b13;margin-top:9px}#warning:empty{display:none}#saved .item{padding:13px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.item div{margin-top:9px}.item button{font-size:13px;padding:7px 10px}.item small{display:block}.copy{white-space:pre-line}.selectedTitle{overflow-wrap:anywhere}.content{margin-top:16px}.reading{color:var(--blue);font-weight:700;font-size:14px}.receipt{padding-bottom:8px}.receipt div{padding:8px 0}#payback{padding:12px;border-radius:10px;background:#ecf2ff;color:#153888;margin-bottom:10px;font-weight:600}.editor .row button{padding:9px 12px}#shelf{max-height:565px;overflow:auto}
 @media(max-width:780px){.libraryGrid{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.hook small{display:none}.hook{width:100%;padding:10px 15px}.hook b{max-width:none}.split{gap:8px}nav{gap:4px}nav button{padding:8px;font-size:13px}.scriptbar{margin-top:10px}}
 </style></head><body>
-<main><header><div class="logo"><b>lh<span>.</span></b>LeHari Chat</div><nav aria-label="Studio"><button data-view="record" aria-pressed="true">Snimanje</button><button data-view="library" aria-pressed="false">Moje skripte</button><button data-view="calc" aria-pressed="false">Računica</button><button data-view="plan" aria-pressed="false">Plan i opis</button></nav></header>
+<main><header><div class="logo"><b>lh<span>.</span></b>LeHari Chat</div><nav aria-label="Studio"><button data-view="record" aria-pressed="true">Snimanje</button><button data-view="library" aria-pressed="false">Moje skripte</button><button data-view="calc" aria-pressed="false">Računica</button><button data-view="plan" aria-pressed="false">Plan i opis</button><button id="language" type="button" lang="en">EN</button></nav></header>
 <section id="record"><div class="split"><h1 id="screenName" class="selectedTitle">Tri skripte za snimanje</h1><button class="primary" id="newFromStage">＋ Ubaci svoju skriptu</button></div><p id="brief" class="muted"></p><div class="grid" id="hooks"></div>
 <div class="split scriptbar"><span class="reading" id="reading"></span><div class="row"><button id="defaults" hidden>Founder skripte</button><button id="edit">Uredi kopiju</button><button id="download">Preuzmi TXT ↓</button></div></div>
 <div id="offline" hidden>Za praćenje glasa pokreni Prati-glas.command iz foldera LeHari-Founder-Reel. Ako Studio već radi, izaberi „Glas“. Tempo radi i bez servera.</div>
-<div id="stage"><div class="split"><div class="row"><div class="driver"><button id="byVoice">Glas</button><button id="byTime">Tempo</button></div><select aria-label="Dio za čitanje" id="mode"><option value="full">Cijela skripta</option><option value="first">Samo uvod</option><option value="rest">Samo nastavak</option></select><span id="clock"></span></div><div class="row"><button id="mirror" aria-pressed="false">Ogledalo</button><button id="wide">Cijeli ekran</button></div></div>
+<div id="stage"><div class="split"><div class="row"><div class="driver"><button id="byVoice">Glas</button><button id="byTime">Tempo</button></div><select aria-label="Dio za čitanje" id="mode"><option value="full">Cijela skripta</option><option value="first">Samo uvod</option><option value="rest">Samo nastavak</option></select><select id="spoken" aria-label="Jezik govora" title="Jezik govora"><option value="hr" lang="sr-Latn">Crnogorski</option><option value="en" lang="en">English</option></select><span id="clock"></span></div><div class="row"><button id="mirror" aria-pressed="false">Ogledalo</button><button id="wide">Cijeli ekran</button></div></div>
 <div id="window"><div id="mirrorArea"><div id="roller"></div></div></div>
 <input type="range" aria-label="Položaj u skripti" id="seek" min="0" max="1000" value="0">
 <div class="split"><div class="row"><button id="go">▶ Pokreni</button><button id="prev" aria-label="Prethodni red">←</button><button id="next" aria-label="Sljedeći red">→</button><button id="reset">Na početak</button></div><div id="sound"><span id="rail"><i id="meter"></i></span><span id="msg" role="status"></span></div><label id="tempo">Tempo <input id="speed" type="range" min="105" max="210" step="5" value="165"> <output id="rate">165</output> riječi/min</label></div></div>
@@ -68,21 +71,207 @@ nav{gap:5px}nav button{padding:9px 12px}#screenName{margin:18px 0 3px;font-size:
 <div class="box"><h2>Opis objave</h2><p class="note" id="caption"></p></div><div class="box"><h2>Poređenje nakon 72 sata</h2><p>Uporedi koliko gledalaca ostane poslije tri sekunde, prosječno vrijeme gledanja i broj različitih ljudi koji napišu LEHARI FOUNDER na 1.000 pregleda. Ovo su tri različita videa. Za test samo uvoda izaberi istu skriptu i zamijeni prvi red u kopiji.</p></div></section>
 <footer>LeHari Chat &nbsp; / &nbsp; Teleprompter &nbsp; · &nbsp; Lokalno na ovom uređaju</footer>
 </main><script>
-const data={"takes": [{"title": "Glavni Reel", "topic": "Promet i zarada", "hook": "Šest hiljada eura prometa. A zarada? Nula.", "hint": "Okreni papir sa 6.000 € na stranu gdje piše 0 €.", "text": "Šest hiljada eura prometa. A zarada? Nula.\n\nEvo ti primjer.\nOvu bocu u Kini platiš deset eura,\na kod nas je prodaš za trideset.\nI veliš, dobar sam dvadeset eura po komadu.\n\nČekaj malo. Kako je boca došla do tebe?\nPrevoz i uvoz još pet eura.\nKoliko te koštalo da nađeš kupca?\nOsam eura za reklamu.\nPakovanje i dostava još četiri.\n\nOd onih dvadeset ostala su ti tri eura.\nA kirija i ostali fiksni troškovi?\nRecimo da su šeststo eura mjesečno.\n\nZnači, prodaš dvjesta boca,\nnapraviš šest hiljada eura prometa\ni tek si pokrio troškove.\n\nZato sam napravio LeHari Founder,\nbesplatan dodatak za Codex.\nUneseš koliko ulažeš na početku,\nkoliko te košta svaka prodaja\ni pitaš ga koliko boca dnevno\nmoraš da prodaš da pokriješ troškove.\n\nAko radiš dvadeset dana mjesečno,\nto ti je deset boca dnevno.\nA šta ako možeš da prodaš petnaest?\n\nTo je trista boca mjesečno,\nostaje ti trista eura prije poreza.\nAko su te uzorci, fotografije i sajt\nkoštali hiljadu dvjesta eura,\ntreba ti četiri mjeseca da vratiš taj novac.\n\nE, tek sad znaš gdje si.\nNapiši LEHARI FOUNDER u komentar\ni poslaću ti link.", "plan": [["00–03", "Promet i zarada", "Na „nula“ okreni papir. Utišaj muziku na trenutak."], ["03–22", "Šta ostaje od 30 €?", "Prinesi bocu kameri. Uz svaki iznos skini jednu naljepnicu. Prikaži 30 − 10 − 5 − 8 − 4 = 3 €."], ["22–35", "Gdje je nestalo 6.000 €?", "Pokaži 200 boca u Računici. Zadrži 0 € dok ne završiš rečenicu."], ["35–50", "Pitanje za Founder", "Prikaži upit i u krupnom kadru zaokruži 10 boca dnevno."], ["50–65", "Povrat ulaganja", "Promijeni 200 na 300 boca. Prikaži 300 € mjesečno i četiri mjeseca do povrata 1.200 €."], ["65–69", "Poziv", "Pogled u kameru. Na ekranu ostavi LEHARI FOUNDER."]], "caption": "Možeš da prodaš 200 komada i da na kraju mjeseca budeš na nuli. Prije prve narudžbe izračunaj koliko moraš da prodaš svakog dana.\n\nNapiši LEHARI FOUNDER u komentar i poslaću ti link za besplatan dodatak za Codex.", "prompt": "Prodajem termos boce za 30 €. Po boci plaćam 10 € fabrici, 5 € za prevoz i uvoz, 8 € za reklamu i 4 € za pakovanje i dostavu. Fiksni troškovi su 600 € mjesečno. Uzorci, fotografije i sajt koštaju 1.200 € jednokratno. Računaj prije poreza, bez PDV-a. Koliko boca dnevno treba da prodam ako radim 20 dana mjesečno? Uporedi 10 i 15 dnevno. Za koliko mjeseci vraćam 1.200 € pripreme?", "seconds": 69, "words": 189}, {"title": "Trial 1", "topic": "Prva narudžba", "hook": "Boca deset eura. Otkud onda račun od pet hiljada sedamsto?", "hint": "Na sto spusti jednu bocu i račun za 300 komada.", "text": "Boca deset eura. Otkud onda račun od pet hiljada sedamsto?\n\nRecimo da si našao fabriku u Kini.\nKažu ti, deset eura po boci.\nOdlično. Može jedna?\nMože. Ali sa tvojim logom, minimum trista.\n\nE, sad više ne pričamo o deset eura.\nSamo za robu treba ti tri hiljade.\nPrevoz i uvoz po pet eura,\nto ti je još hiljadu i po.\n\nZa uzorke, fotografije i sajt\ndodaj još hiljadu dvjesta.\nVeć si na pet hiljada sedamsto eura,\na prvu bocu još nijesi prodao.\nI tek treba da platiš reklamu.\n\nZato sam napravio LeHari Founder,\nbesplatan dodatak za Codex.\nUnesem ponudu fabrike, troškove i prodajnu cijenu.\nOnda ga pitam šta se dešava\nako prodam samo pola te narudžbe za mjesec dana.\n\nRecimo da je cijena trideset eura\ni da mi poslije svih troškova po boci\nostanu tri eura za pokriće fiksnih troškova.\n\nNa sto pedeset boca to je četiristo pedeset eura.\nA fiksni troškovi su šeststo.\nZnači, sto pedeset eura sam u minusu.\n\nI još mi pola robe stoji u magacinu.\n\nE, sad znam šta da pitam fabriku.\nMožemo li da probamo manju seriju?\n\nNapiši LEHARI FOUNDER u komentar\ni poslaću ti link.", "plan": [["00–04", "Koliko je prva narudžba?", "U jednoj ruci drži bocu, u drugoj papir sa 5.700 €."], ["04–15", "Pregovor s fabrikom", "Za „Može jedna?“ pogledaj van kadra. Presijeci na kutiju s natpisom 300 kom."], ["15–32", "Novac prije prve prodaje", "Dodaj iznose u kadru. Roba 3.000 €, prevoz i uvoz 1.500 €, priprema 1.200 €."], ["32–44", "Pitanje za Founder", "Na ekranu pokaži kako unosiš količinu i pitaš za slučaj u kojem prodaš samo polovinu."], ["44–62", "Zaliha i rezultat", "Pri 150 prodatih boca pokaži 450 € za pokriće troškova, 600 € fiksnih troškova i minus 150 €. Ostalih 150 boca je na stanju."], ["62–70", "Odluka", "Spusti kutiju. Pitaj za manju seriju i završi sa LEHARI FOUNDER."]], "caption": "Prije nego pitaš fabriku koliko košta komad, pitaj koliko komada moraš da naručiš. U ovom primjeru, razlika između ta dva pitanja vezuje hiljade eura.\n\nNapiši LEHARI FOUNDER u komentar i poslaću ti link za besplatan dodatak za Codex.", "prompt": "Prodajem termos boce za 30 €. Po boci plaćam 10 € fabrici, 5 € za prevoz i uvoz, 8 € za reklamu i 4 € za pakovanje i dostavu. Fiksni troškovi su 600 € mjesečno. Uzorci, fotografije i sajt koštaju 1.200 € jednokratno. Računaj prije poreza, bez PDV-a. Naručujem 300 boca i plaćam robu i uvoz unaprijed. Koliko mi novca treba prije prve prodaje? Izračunaj rezultat ako prvog mjeseca prodam 150 boca. Odvoji trošak prodate robe od zaliha.", "seconds": 70, "words": 192}, {"title": "Trial 2", "topic": "Popust od 10%", "hook": "Šta prvo da uvezeš iz Kine? Kalkulator.", "hint": "Izvadi kalkulator iz kutije. Zadrži ozbiljan izraz.", "text": "Šta prvo da uvezeš iz Kine? Kalkulator.\n\nEvo zašto.\nProdaješ ovu bocu za trideset eura.\nSlabo ide. Veliš, ajde da dam deset posto popusta.\n\nKoliko je to? Tri eura.\nMa, šta su tri eura?\n\nE pa, u ovom primjeru, sve što ti ostaje po boci.\n\nDeset eura je platiš u Kini,\npet te izađu prevoz i uvoz,\nosam reklama, četiri pakovanje i dostava.\nTo ti je dvadeset sedam eura.\n\nA za koliko je sad prodaješ?\nDvadeset sedam.\n\nMožeš da prodaš i hiljadu komada,\njoš ti fali šeststo eura za mjesečne troškove.\n\nZato sam napravio LeHari Founder,\nbesplatan dodatak za Codex.\nUbacim početno ulaganje i sve troškove,\npa prije nego okačim akciju uporedim dvije cijene.\n\nNa trideset eura, sa trista prodatih boca mjesečno,\nostaje mi trista eura prije poreza.\nHiljadu dvjesta eura uloženih u pripremu\nvratim za četiri mjeseca.\n\nSa ovim popustom?\nDok su troškovi isti, nikad.\n\nZato prvo pitam Founder koliko smijem\nda spustim cijenu da pokrijem troškove.\nNa trista boca, odgovor je jedan euro.\nA ja krenuo da skinem tri.\n\nNapiši LEHARI FOUNDER u komentar\ni poslaću ti link.", "plan": [["00–03", "Kalkulator", "Izvadi kalkulator iz kutije, uz kratak zvuk tastera."], ["03–15", "Tri eura", "Na cijenu od 30 € zalijepi popust od 10%. Na pitanje „Šta su tri eura?“ ostavi malu pauzu."], ["15–33", "Trošak jedne boce", "Na ekranu saberi 10 + 5 + 8 + 4. Pokaži kako se nova cijena od 27 € poklapa s troškom."], ["33–50", "Dvije cijene", "U Računici izaberi 300 boca. Promijeni 30 € na 27 €. Zadrži poređenje +300 € i −600 €."], ["50–62", "Koliki popust možeš da daš?", "Izaberi 29 €. Na 300 prodatih boca ostaje 0 €. Skini naljepnicu sa popustom."], ["62–66", "Poziv", "Vrati kalkulator u kutiju. Ispiši LEHARI FOUNDER."]], "caption": "Tri eura popusta na bocu od 30 € djeluju bezazleno. U ovom primjeru to je sve što ostaje za pokriće mjesečnih troškova.\n\nNapiši LEHARI FOUNDER u komentar i poslaću ti link za besplatan dodatak za Codex.", "prompt": "Prodajem termos boce za 30 €. Po boci plaćam 10 € fabrici, 5 € za prevoz i uvoz, 8 € za reklamu i 4 € za pakovanje i dostavu. Fiksni troškovi su 600 € mjesečno. Uzorci, fotografije i sajt koštaju 1.200 € jednokratno. Računaj prije poreza, bez PDV-a. Uporedi cijene 30 €, 29 € i 27 € za 300 prodatih boca mjesečno. Koliki je najviši popust u eurima ako želim da pokrijem sve mjesečne troškove?", "seconds": 65, "words": 180}], "notes": "Ilustrativan primjer bez PDV-a, prije poreza. Povrat se odnosi na 1.200 € jednokratne pripreme uz stalnu mjesečnu prodaju. Roba i prevoz su u trošku svake prodate boce.", "price": 30, "cost": 27, "fixed": 600, "startup": 1200};
+// Language belongs to the interface, separate from document text and speech input.
+const languageKey='lehari.studio.language'
+function savedLanguage(){
+ const param=new URLSearchParams(location.search).get('lang')
+ if(param==='en'||param==='me')return param
+ try{return localStorage.getItem(languageKey)||'me'}catch{return 'me'}
+}
+let en=savedLanguage()==='en'
+const tr=value=>en && Object.hasOwn(labels,value)?labels[value]:value
+function locale(){
+ document.documentElement.lang=en?'en':'sr-Latn'
+ const switcher=document.getElementById('language')
+ switcher.textContent=en?'ME':'EN'
+ switcher.lang=en?'sr-Latn':'en'
+ switcher.title=en?'Crnogorski':'English'
+ switcher.setAttribute('aria-label',switcher.title)
+}
+function toggleLanguage(){
+ en=!en
+ const lang=en?'en':'me'
+ try{localStorage.setItem(languageKey,lang)}catch{}
+ const url=new URL(location.href)
+ if(url.searchParams.has('lang')){
+   url.searchParams.delete('lang')
+   try{history.replaceState(null,'',url)}catch{}
+ }
+ locale()
+}
+
+const labels={
+ "Snimanje": "Record",
+ "Moje skripte": "My scripts",
+ "Računica": "Calculator",
+ "Plan i opis": "Shots & caption",
+ "Tri skripte za snimanje": "Three scripts to record",
+ "＋ Ubaci svoju skriptu": "＋ Add your script",
+ "Founder skripte": "Founder scripts",
+ "Uredi kopiju": "Edit a copy",
+ "Preuzmi TXT ↓": "Download TXT ↓",
+ "Za praćenje glasa pokreni Prati-glas.command iz foldera LeHari-Founder-Reel. Ako Studio već radi, izaberi „Glas“. Tempo radi i bez servera.": "Launch Prati-glas.command to follow your voice. If Studio is running, select Voice. Tempo also works offline.",
+ "Glas": "Voice",
+ "Jezik govora": "Spoken language",
+ "Dio za čitanje": "Reading section",
+ "Cijela skripta": "Full script",
+ "Samo uvod": "Intro only",
+ "Samo nastavak": "After the intro",
+ "Ogledalo": "Mirror",
+ "Cijeli ekran": "Full screen",
+ "Položaj u skripti": "Script position",
+ "▶ Pokreni": "▶ Start",
+ "Prethodni red": "Previous line",
+ "Sljedeći red": "Next line",
+ "Na početak": "Restart",
+ "riječi/min": "words/min",
+ "Nova skripta": "New script",
+ "＋ Nova": "＋ New",
+ "Uvezi fajl ↑": "Import file ↑",
+ "Naslov": "Title",
+ "Npr. Moja priča iz Kine": "For example, My story from China",
+ "Tekst za čitanje": "Script text",
+ "Zalijepi tekst ovdje ili prevuci TXT, DOCX, MD, SRT ili VTT fajl. Duge pasuse ću podijeliti u kratke redove za čitanje.": "Paste text here or drop a TXT, DOCX, MD, SRT or VTT file. Long paragraphs will be split into short lines for reading.",
+ "Do 40.000 znakova": "Up to 40,000 characters",
+ "Sačuvaj i učitaj": "Save and load",
+ "Čitaj bez čuvanja": "Read without saving",
+ "Sačuvaj kopiju": "Save a copy",
+ "Za poseban uvod napiši ga u prvi red. Prazni redovi se preskaču. Kod titlova uvozimo samo tekst.": "Put your intro on the first line. Blank lines and subtitle timestamps are skipped.",
+ "Sačuvane skripte": "Saved scripts",
+ "Arhiva": "Archive",
+ "Koliko ostaje po boci?": "How much is left per bottle?",
+ "Fabrika": "Factory",
+ "Prevoz i uvoz": "Shipping and imports",
+ "Reklama": "Advertising",
+ "Pakovanje i dostava": "Packing and delivery",
+ "Za pokriće fiksnih troškova po boci": "Contribution per bottle",
+ "Broj prodatih boca mjesečno": "Bottles sold per month",
+ "Mjesečni promet": "Monthly revenue",
+ "Rezultat prije poreza": "Profit before tax",
+ "Zašto prije prodaje treba 5.700 €?": "Why do you need €5,700 upfront?",
+ "300 boca × (10 € + 5 €) = 4.500 € za robu s uvozom. Uz 1.200 € za pripremu, ukupno 5.700 €. Reklame, dostava i mjesečni troškovi dolaze posebno. Trošak zaliha se svakoj prodatoj boci računa samo jednom.": "300 bottles × (€10 + €5) = €4,500 for stock and imports. Add €1,200 in setup costs to reach €5,700. Ads, delivery and monthly overhead are extra. The cost of each bottle is counted once when sold.",
+ "Šta da pitaš Founder": "What to ask Founder",
+ "Opis objave": "Post caption",
+ "Poređenje nakon 72 sata": "Compare after 72 hours",
+ "Uporedi koliko gledalaca ostane poslije tri sekunde, prosječno vrijeme gledanja i broj različitih ljudi koji napišu LEHARI FOUNDER na 1.000 pregleda. Ovo su tri različita videa. Za test samo uvoda izaberi istu skriptu i zamijeni prvi red u kopiji.": "Compare three-second retention, average watch time and unique LEHARI FOUNDER commenters per 1,000 views. These are three different videos. To test just the hook, make a copy and change only the first line.",
+ "1.000": "1,000",
+ "30 €": "€30",
+ "29 €": "€29",
+ "27 €": "€27",
+ "−10 €": "−€10",
+ "−5 €": "−€5",
+ "−8 €": "−€8",
+ "−4 €": "−€4",
+ "■ Zaustavi": "■ Stop",
+ "↻ Ponovi glasom": "↻ Read again",
+ "Prati moj glas": "Follow my voice",
+ "Ⅱ Pauza": "Ⅱ Pause",
+ "↻ Ponovi": "↻ Replay",
+ "Kraj teksta. Mikrofon je isključen.": "End of script. Microphone off.",
+ "Pauza. Mikrofon je isključen.": "Paused. Microphone off.",
+ "Tekst čeka tvoj glas. Mikrofon je isključen.": "Ready when you are. Microphone off.",
+ "Osvježi stranicu.": "Reload the page.",
+ "Mikrofon nije dozvoljen. Dozvoli ga za ovu stranicu ili otvori Prati-glas.command u Downloads.": "Allow microphone access for this page or open Prati-glas.command.",
+ "Mikrofon nije pronađen. Provjeri ulaz zvuka na Macu.": "No microphone found. Check your audio input.",
+ "Mikrofon je zauzet. Zatvori drugu aplikaciju koja ga koristi.": "Microphone busy. Close the other app using it.",
+ "Nema veze sa Studijom. Otvori Prati-glas.command i pokušaj opet.": "Studio is offline. Open Prati-glas.command and try again.",
+ "Ponovi red ili ga izaberi strelicama.": "Repeat the line or select it with the arrow keys.",
+ "Pratim govor · samo na ovom Macu": "Following your voice · on this device",
+ "Čekam da nastaviš. Mikrofon je uključen.": "Waiting for you to continue. Microphone on.",
+ "Ovaj prikaz nema pristup mikrofonu. Otvori Prati-glas.command iz foldera LeHari-Founder-Reel u Downloads.": "Microphone access is unavailable in this view. Open Prati-glas.command or use Safari.",
+ "Dozvoli mikrofon kad se pojavi pitanje.": "Allow microphone access when prompted.",
+ "Mikrofon je isključen. Pokušaj ponovo.": "Microphone disconnected. Try again.",
+ "Pripremam lokalni model. Sačekaj zeleno svjetlo…": "Loading local speech recognition. Wait for the green light…",
+ "Prepoznavanje je zauzeto. Pokušaj ponovo.": "Speech recognition is busy. Try again.",
+ "Problem s mikrofonom. Pokušaj ponovo.": "Microphone error. Try again.",
+ "Slušam. Počni kad želiš.": "Listening. Start when ready.",
+ "Razmak uključuje i zaustavlja mikrofon. Strelicama ← i → ili klikom izaberi red. Govor se obrađuje na Macu, bez čuvanja snimka.": "Space starts or stops the mic. Use ← and → or click a line. Speech is processed locally and audio is never saved.",
+ "Razmak za pauzu ili nastavak. Strelice lijevo i desno mijenjaju red.": "Space pauses or resumes. Left and right arrows change lines.",
+ "Prvo preuzmi TXT. Za Glas otvori Prati-glas.command i uvezi taj TXT u Moje skripte.": "Download the TXT first. Open Prati-glas.command and import that file under My scripts.",
+ "Smanji": "Exit full screen",
+ "Osvježi teleprompter.": "Reload the teleprompter.",
+ "Predug odsječak.": "Audio clip too long.",
+ "Pogrešan format zvuka.": "Invalid audio format.",
+ "Lokalni model nije dostupan. Provjeri VoiceStudio i Whisper large-v3-turbo.": "Local model unavailable. Check VoiceStudio and Whisper large-v3-turbo.",
+ "Skripta je preduga.": "Script too long.",
+ "Skripta je promijenjena u drugom prozoru. Otvori je ponovo ili sačuvaj kopiju.": "The script changed in another window. Reopen it or save a copy.",
+ "Skripta nije pronađena.": "Script not found.",
+ "Provjeri dužinu naslova i teksta.": "Check the length of the title and script.",
+ "Nepoznata komanda.": "Unknown command.",
+ "Unesi tekst koji želiš da čitaš.": "Enter a script to read.",
+ "Tekst je podijeljen u redove za čitanje. Original možeš izmijeniti u editoru.": "The script is split into readable lines. You can change the original in the editor.",
+ "Izaberi cijeli video. Svaka verzija ima svoj tekst, računicu, kadrove i opis.": "Choose a video. Each version includes a script, calculation, shot list and caption.",
+ "Moja skripta": "My script",
+ "Privremeni tekst": "Temporary script",
+ "Uredi tekst": "Edit text",
+ "Pokreni Studio i osvježi stranicu.": "Start Studio and reload the page.",
+ "Skripta nije sačuvana.": "The script was not saved.",
+ "Otvori posljednju verziju skripte.": "Open the latest version of this script.",
+ "Zamijeniti nesačuvani tekst u editoru?": "Replace the unsaved text in the editor?",
+ "Uredi skriptu": "Edit script",
+ "Provjeri tekst.": "Check your script.",
+ "Arhiva je prazna.": "Your archive is empty.",
+ "Ovdje će biti tvoje sačuvane skripte.": "Your saved scripts will appear here.",
+ "Učitaj": "Load",
+ "Uredi": "Edit",
+ "Vrati": "Restore",
+ "Arhiviraj": "Archive",
+ "Prvo sačuvaj svoje izmjene.": "Save your changes first.",
+ "Zalijepi tekst ili izaberi fajl.": "Paste text or select a file.",
+ "Najviše 40.000 znakova za tekst i 120 za naslov.": "Use up to 40,000 characters for the script and 120 for the title.",
+ "Izaberi TXT, MD, DOCX, SRT ili VTT.": "Choose TXT, MD, DOCX, SRT or VTT.",
+ "Fajl je prevelik. Zalijepi tekst koji želiš da čitaš.": "The file is too large. Paste your script instead.",
+ "Nijesam našao tekst u ovom fajlu.": "No text found in this file.",
+ "Aktivne": "Active",
+ "Zalijepi tekst ili uvezi fajl. Sačuvane skripte ostaju na ovom Macu, dostupne iz ChatGPT-a i Safarija preko lokalnog Studija.": "Paste text or import a file. Scripts stay on this device and are available in ChatGPT and Safari through local Studio.",
+ "Otvorio si HTML fajl. Skripte se čuvaju samo u ovom pregledniku. Za glas i zajedničku biblioteku otvori Prati-glas.command.": "This standalone file saves scripts in this browser only. Open Prati-glas.command for voice tracking and the shared library.",
+ "Pošalji tekstualni fajl u UTF-8 formatu.": "Choose a UTF-8 text file.",
+ "Ne mogu otvoriti ovaj DOCX. Pokušaj da zalijepiš tekst.": "Cannot open this DOCX. Paste your text instead.",
+ "Provjeri veličinu ili zaštitu dokumenta.": "Check the file size and document protection.",
+ "Dokument je prevelik.": "Document too large.",
+ "Nepodržan dokument.": "Unsupported document.",
+ "DOCX nema čitljiv tekst. Kopiraj tekst iz dokumenta.": "No readable text in this DOCX. Copy the text from the document.",
+ "Neispravan unos.": "Invalid input."
+}
+const meTakes={"takes": [{"title": "Glavni Reel", "topic": "Promet i zarada", "hook": "Šest hiljada eura prometa. A zarada? Nula.", "hint": "Okreni papir sa 6.000 € na stranu gdje piše 0 €.", "text": "Šest hiljada eura prometa. A zarada? Nula.\n\nEvo ti primjer.\nOvu bocu u Kini platiš deset eura,\na kod nas je prodaš za trideset.\nI veliš, dobar sam dvadeset eura po komadu.\n\nČekaj malo. Kako je boca došla do tebe?\nPrevoz i uvoz još pet eura.\nKoliko te koštalo da nađeš kupca?\nOsam eura za reklamu.\nPakovanje i dostava još četiri.\n\nOd onih dvadeset ostala su ti tri eura.\nA kirija i ostali fiksni troškovi?\nRecimo da su šeststo eura mjesečno.\n\nZnači, prodaš dvjesta boca,\nnapraviš šest hiljada eura prometa\ni tek si pokrio troškove.\n\nZato sam napravio LeHari Founder,\nbesplatan dodatak za Codex.\nUneseš koliko ulažeš na početku,\nkoliko te košta svaka prodaja\ni pitaš ga koliko boca dnevno\nmoraš da prodaš da pokriješ troškove.\n\nAko radiš dvadeset dana mjesečno,\nto ti je deset boca dnevno.\nA šta ako možeš da prodaš petnaest?\n\nTo je trista boca mjesečno,\nostaje ti trista eura prije poreza.\nAko su te uzorci, fotografije i sajt\nkoštali hiljadu dvjesta eura,\ntreba ti četiri mjeseca da vratiš taj novac.\n\nE, tek sad znaš gdje si.\nNapiši LEHARI FOUNDER u komentar\ni poslaću ti link.", "plan": [["00–03", "Promet i zarada", "Na „nula“ okreni papir. Utišaj muziku na trenutak."], ["03–22", "Šta ostaje od 30 €?", "Prinesi bocu kameri. Uz svaki iznos skini jednu naljepnicu. Prikaži 30 − 10 − 5 − 8 − 4 = 3 €."], ["22–35", "Gdje je nestalo 6.000 €?", "Pokaži 200 boca u Računici. Zadrži 0 € dok ne završiš rečenicu."], ["35–50", "Pitanje za Founder", "Prikaži upit i u krupnom kadru zaokruži 10 boca dnevno."], ["50–65", "Povrat ulaganja", "Promijeni 200 na 300 boca. Prikaži 300 € mjesečno i četiri mjeseca do povrata 1.200 €."], ["65–69", "Poziv", "Pogled u kameru. Na ekranu ostavi LEHARI FOUNDER."]], "caption": "Možeš da prodaš 200 komada i da na kraju mjeseca budeš na nuli. Prije prve narudžbe izračunaj koliko moraš da prodaš svakog dana.\n\nNapiši LEHARI FOUNDER u komentar i poslaću ti link za besplatan dodatak za Codex.", "prompt": "Prodajem termos boce za 30 €. Po boci plaćam 10 € fabrici, 5 € za prevoz i uvoz, 8 € za reklamu i 4 € za pakovanje i dostavu. Fiksni troškovi su 600 € mjesečno. Uzorci, fotografije i sajt koštaju 1.200 € jednokratno. Računaj prije poreza, bez PDV-a. Koliko boca dnevno treba da prodam ako radim 20 dana mjesečno? Uporedi 10 i 15 dnevno. Za koliko mjeseci vraćam 1.200 € pripreme?", "seconds": 69, "words": 189}, {"title": "Trial 1", "topic": "Prva narudžba", "hook": "Boca deset eura. Otkud onda račun od pet hiljada sedamsto?", "hint": "Na sto spusti jednu bocu i račun za 300 komada.", "text": "Boca deset eura. Otkud onda račun od pet hiljada sedamsto?\n\nRecimo da si našao fabriku u Kini.\nKažu ti, deset eura po boci.\nOdlično. Može jedna?\nMože. Ali sa tvojim logom, minimum trista.\n\nE, sad više ne pričamo o deset eura.\nSamo za robu treba ti tri hiljade.\nPrevoz i uvoz po pet eura,\nto ti je još hiljadu i po.\n\nZa uzorke, fotografije i sajt\ndodaj još hiljadu dvjesta.\nVeć si na pet hiljada sedamsto eura,\na prvu bocu još nijesi prodao.\nI tek treba da platiš reklamu.\n\nZato sam napravio LeHari Founder,\nbesplatan dodatak za Codex.\nUnesem ponudu fabrike, troškove i prodajnu cijenu.\nOnda ga pitam šta se dešava\nako prodam samo pola te narudžbe za mjesec dana.\n\nRecimo da je cijena trideset eura\ni da mi poslije svih troškova po boci\nostanu tri eura za pokriće fiksnih troškova.\n\nNa sto pedeset boca to je četiristo pedeset eura.\nA fiksni troškovi su šeststo.\nZnači, sto pedeset eura sam u minusu.\n\nI još mi pola robe stoji u magacinu.\n\nE, sad znam šta da pitam fabriku.\nMožemo li da probamo manju seriju?\n\nNapiši LEHARI FOUNDER u komentar\ni poslaću ti link.", "plan": [["00–04", "Koliko je prva narudžba?", "U jednoj ruci drži bocu, u drugoj papir sa 5.700 €."], ["04–15", "Pregovor s fabrikom", "Za „Može jedna?“ pogledaj van kadra. Presijeci na kutiju s natpisom 300 kom."], ["15–32", "Novac prije prve prodaje", "Dodaj iznose u kadru. Roba 3.000 €, prevoz i uvoz 1.500 €, priprema 1.200 €."], ["32–44", "Pitanje za Founder", "Na ekranu pokaži kako unosiš količinu i pitaš za slučaj u kojem prodaš samo polovinu."], ["44–62", "Zaliha i rezultat", "Pri 150 prodatih boca pokaži 450 € za pokriće troškova, 600 € fiksnih troškova i minus 150 €. Ostalih 150 boca je na stanju."], ["62–70", "Odluka", "Spusti kutiju. Pitaj za manju seriju i završi sa LEHARI FOUNDER."]], "caption": "Prije nego pitaš fabriku koliko košta komad, pitaj koliko komada moraš da naručiš. U ovom primjeru, razlika između ta dva pitanja vezuje hiljade eura.\n\nNapiši LEHARI FOUNDER u komentar i poslaću ti link za besplatan dodatak za Codex.", "prompt": "Prodajem termos boce za 30 €. Po boci plaćam 10 € fabrici, 5 € za prevoz i uvoz, 8 € za reklamu i 4 € za pakovanje i dostavu. Fiksni troškovi su 600 € mjesečno. Uzorci, fotografije i sajt koštaju 1.200 € jednokratno. Računaj prije poreza, bez PDV-a. Naručujem 300 boca i plaćam robu i uvoz unaprijed. Koliko mi novca treba prije prve prodaje? Izračunaj rezultat ako prvog mjeseca prodam 150 boca. Odvoji trošak prodate robe od zaliha.", "seconds": 70, "words": 192}, {"title": "Trial 2", "topic": "Popust od 10%", "hook": "Šta prvo da uvezeš iz Kine? Kalkulator.", "hint": "Izvadi kalkulator iz kutije. Zadrži ozbiljan izraz.", "text": "Šta prvo da uvezeš iz Kine? Kalkulator.\n\nEvo zašto.\nProdaješ ovu bocu za trideset eura.\nSlabo ide. Veliš, ajde da dam deset posto popusta.\n\nKoliko je to? Tri eura.\nMa, šta su tri eura?\n\nE pa, u ovom primjeru, sve što ti ostaje po boci.\n\nDeset eura je platiš u Kini,\npet te izađu prevoz i uvoz,\nosam reklama, četiri pakovanje i dostava.\nTo ti je dvadeset sedam eura.\n\nA za koliko je sad prodaješ?\nDvadeset sedam.\n\nMožeš da prodaš i hiljadu komada,\njoš ti fali šeststo eura za mjesečne troškove.\n\nZato sam napravio LeHari Founder,\nbesplatan dodatak za Codex.\nUbacim početno ulaganje i sve troškove,\npa prije nego okačim akciju uporedim dvije cijene.\n\nNa trideset eura, sa trista prodatih boca mjesečno,\nostaje mi trista eura prije poreza.\nHiljadu dvjesta eura uloženih u pripremu\nvratim za četiri mjeseca.\n\nSa ovim popustom?\nDok su troškovi isti, nikad.\n\nZato prvo pitam Founder koliko smijem\nda spustim cijenu da pokrijem troškove.\nNa trista boca, odgovor je jedan euro.\nA ja krenuo da skinem tri.\n\nNapiši LEHARI FOUNDER u komentar\ni poslaću ti link.", "plan": [["00–03", "Kalkulator", "Izvadi kalkulator iz kutije, uz kratak zvuk tastera."], ["03–15", "Tri eura", "Na cijenu od 30 € zalijepi popust od 10%. Na pitanje „Šta su tri eura?“ ostavi malu pauzu."], ["15–33", "Trošak jedne boce", "Na ekranu saberi 10 + 5 + 8 + 4. Pokaži kako se nova cijena od 27 € poklapa s troškom."], ["33–50", "Dvije cijene", "U Računici izaberi 300 boca. Promijeni 30 € na 27 €. Zadrži poređenje +300 € i −600 €."], ["50–62", "Koliki popust možeš da daš?", "Izaberi 29 €. Na 300 prodatih boca ostaje 0 €. Skini naljepnicu sa popustom."], ["62–66", "Poziv", "Vrati kalkulator u kutiju. Ispiši LEHARI FOUNDER."]], "caption": "Tri eura popusta na bocu od 30 € djeluju bezazleno. U ovom primjeru to je sve što ostaje za pokriće mjesečnih troškova.\n\nNapiši LEHARI FOUNDER u komentar i poslaću ti link za besplatan dodatak za Codex.", "prompt": "Prodajem termos boce za 30 €. Po boci plaćam 10 € fabrici, 5 € za prevoz i uvoz, 8 € za reklamu i 4 € za pakovanje i dostavu. Fiksni troškovi su 600 € mjesečno. Uzorci, fotografije i sajt koštaju 1.200 € jednokratno. Računaj prije poreza, bez PDV-a. Uporedi cijene 30 €, 29 € i 27 € za 300 prodatih boca mjesečno. Koliki je najviši popust u eurima ako želim da pokrijem sve mjesečne troškove?", "seconds": 65, "words": 180}], "notes": "Ilustrativan primjer bez PDV-a, prije poreza. Povrat se odnosi na 1.200 € jednokratne pripreme uz stalnu mjesečnu prodaju. Roba i prevoz su u trošku svake prodate boce.", "price": 30, "cost": 27, "fixed": 600, "startup": 1200},enTakes={"takes": [{"title": "Main Reel", "topic": "Revenue and profit", "hint": "Flip the €6,000 sign to show €0.", "hook": "Six thousand euros in sales. And the profit? Zero.", "text": "Six thousand euros in sales. And the profit? Zero.\n\nLet me show you.\nYou buy this bottle in China for ten euros.\nBack home you sell it for thirty.\nSo you think, great, I make twenty on every bottle.\n\nHang on. How did that bottle get to you?\nShipping and import costs, another five.\nHow did the customer find you?\nEight euros in ads.\nPacking and delivery cost four more.\n\nThat leaves just three euros a bottle.\nAnd you still have rent and other fixed costs.\nLet's say that's six hundred euros a month.\n\nSell two hundred bottles and you've taken in six thousand euros.\nYou've just covered your costs.\n\nThat's why I built LeHari Founder,\na free add-on for Codex.\nI put in my startup costs and the cost of each sale.\nThen I ask how many bottles I need to sell every day to break even.\n\nIf I work twenty days a month, that's ten a day.\nWhat if I sell fifteen?\nThat's three hundred bottles a month\nand three hundred euros in profit before tax.\n\nIf samples, photos and the website cost twelve hundred euros,\nit takes four months to earn that back.\n\nNow I know where I stand.\nComment LEHARI FOUNDER and I'll send you the link.", "words": 211, "seconds": 77, "plan": [["00–04", "Revenue and profit", "Flip the sign on “zero” and cut the music."], ["04–25", "Where did €30 go?", "Hold the bottle close to the camera. Peel off a label for each cost. Show 30 − 10 − 5 − 8 − 4 = €3."], ["25–39", "What happened to €6,000?", "Select 200 bottles in the calculator. Hold on €0 through the end of the sentence."], ["39–56", "Ask Founder", "Show the prompt and circle 10 bottles per day."], ["56–72", "Payback", "Change 200 to 300. Show €300 per month and four months to recover €1,200."], ["72–77", "Closing shot", "Look at the camera. Leave LEHARI FOUNDER on screen."]], "prompt": "I sell insulated bottles for €30. Each costs €10 at the factory, €5 to ship and import, €8 to advertise and €4 to pack and deliver. Monthly fixed costs are €600. Samples, photos and the website cost €1,200 upfront. Exclude VAT and calculate before tax. How many bottles a day cover my costs if I work 20 days a month? Compare selling 10 and 15 a day. How long until I recover €1,200 in setup costs?", "caption": "You can sell 200 bottles and break even. Before ordering, work out how many you need to sell every day.\n\nComment LEHARI FOUNDER and I'll send you the link to the free Codex add-on."}, {"title": "Trial 1", "topic": "The first order", "hint": "Set one bottle next to the invoice for 300.", "hook": "Ten euros a bottle. So why do I need fifty-seven hundred euros?", "text": "Ten euros a bottle. So why do I need fifty-seven hundred euros?\n\nSay you've found a factory in China.\nThey quote you ten euros per bottle.\nGreat. Can I buy one?\nSure. But if you want your logo on it, the minimum order is three hundred.\n\nSuddenly we're talking about three thousand euros just for the bottles.\nShipping and import costs add another five euros each.\nThat's fifteen hundred more.\n\nNow add twelve hundred for samples, photos and a website.\nYou're up to fifty-seven hundred euros.\nYou haven't sold a single bottle.\nAnd you haven't even paid for ads yet.\n\nThat's why I built LeHari Founder,\na free add-on for Codex.\nI enter the factory quote, my costs and my selling price.\nThen I ask what happens if I sell just half that order in the first month.\n\nSay I sell at thirty euros.\nAfter the costs of each sale, I have three euros left per bottle.\nOn a hundred and fifty bottles, that's four hundred and fifty euros.\nMy monthly fixed costs are six hundred.\nI'm down a hundred and fifty euros,\nand half my order is still in the warehouse.\n\nNow I know what to ask the factory.\nCan we start with a smaller batch?\n\nComment LEHARI FOUNDER and I'll send you the link.", "words": 216, "seconds": 79, "plan": [["00–05", "The first order", "Hold up one bottle and a €5,700 invoice."], ["05–17", "The minimum order", "Look off camera as you ask for one bottle. Cut to a box marked 300 units."], ["17–36", "Upfront costs", "Add €3,000 for stock, €1,500 for shipping and imports, then €1,200 for setup."], ["36–50", "Ask Founder", "Show the order size and ask about selling only half of it this month."], ["50–70", "Unsold stock", "Show €450 against €600 in fixed costs, a €150 loss and 150 bottles left."], ["70–79", "The decision", "Set the box down. Ask for a smaller batch. Finish with LEHARI FOUNDER."]], "prompt": "I sell insulated bottles for €30. Each costs €10 at the factory, €5 to ship and import, €8 to advertise and €4 to pack and deliver. Monthly fixed costs are €600. Samples, photos and the website cost €1,200 upfront. Exclude VAT and calculate before tax. I pay for the first 300 bottles and shipping upfront. How much cash do I need before my first sale? If I sell 150 in month one, show the result and separate the cost of goods sold from the value of remaining inventory.", "caption": "Before asking about the unit price, ask about the minimum order. In this example, that ties up thousands of euros.\n\nComment LEHARI FOUNDER and I'll send you the link to the free Codex add-on."}, {"title": "Trial 2", "topic": "A 10% discount", "hint": "Pull a calculator out of a box. Keep a straight face.", "hook": "What's the first thing you should import from China? A calculator.", "text": "What's the first thing you should import from China? A calculator.\n\nHere's why.\nYou sell this bottle for thirty euros.\nSales are slow, so you offer ten percent off.\n\nHow much is that? Three euros.\nWhat difference could three euros make?\n\nIn this example, that's everything you had left on each sale.\n\nThe bottle costs ten euros in China.\nAdd five for shipping and import costs,\neight for ads and four for packing and delivery.\nThat's twenty-seven euros.\n\nAnd what's your new price?\nTwenty-seven.\n\nEven if you sell a thousand bottles,\nyou still need six hundred euros to cover the monthly bills.\n\nThat's why I built LeHari Founder,\na free add-on for Codex.\nI enter the upfront costs and the cost of each sale,\nthen compare two prices before I run the promotion.\n\nAt thirty euros, selling three hundred bottles a month,\nI make three hundred euros before tax.\nI get my twelve hundred euros in setup costs back in four months.\n\nWith the discount?\nAt those costs, never.\n\nSo I ask Founder how much I can take off and still break even.\nAt three hundred bottles a month, the answer is one euro.\nI was about to take off three.\n\nComment LEHARI FOUNDER and I'll send you the link.", "words": 210, "seconds": 76, "plan": [["00–04", "Calculator", "Pull out a calculator and tap a key."], ["04–17", "Three euros", "Put a 10% sticker on the €30 label. Pause after the question."], ["17–38", "Cost per bottle", "Show 10 + 5 + 8 + 4 = €27. Put the discounted price next to the costs."], ["38–58", "Two prices", "Select 300 units. Change €30 to €27. Hold on +€300 versus −€600."], ["58–71", "The limit", "Select €29. At 300 units the result is €0."], ["71–76", "Closing shot", "Put the calculator back into the box. Show LEHARI FOUNDER."]], "prompt": "I sell insulated bottles for €30. Each costs €10 at the factory, €5 to ship and import, €8 to advertise and €4 to pack and deliver. Monthly fixed costs are €600. Samples, photos and the website cost €1,200 upfront. Exclude VAT and calculate before tax. Compare €30, €29 and €27 per bottle at 300 sales a month. How big a discount can I offer in euros while still covering all monthly costs?", "caption": "Three euros off a €30 bottle sounds harmless. Here it takes away every euro available to cover the monthly bills.\n\nComment LEHARI FOUNDER and I'll send you the link to the free Codex add-on."}], "notes": "Illustrative figures before tax, excluding VAT. Payback covers the €1,200 setup cost at constant monthly sales. The unit cost already includes the bottle, shipping and import costs.", "price": 30, "cost": 27, "fixed": 600, "startup": 1200}
+let data=en?enTakes:meTakes
+// Capture only the static template before loading any text from the script library.
+const uiStrings=[]
+function cacheLabel(node,attr){
+ const value=attr?node.getAttribute(attr):node.nodeValue
+ const key=value.trim()
+ if(!Object.hasOwn(labels,key))return
+ uiStrings.push(()=>{const replacement=value.replace(key,tr(key))
+   if(attr)node.setAttribute(attr,replacement)
+   else node.nodeValue=replacement
+ })
+}
+const template=document.querySelector('main')
+const walker=document.createTreeWalker(template,NodeFilter.SHOW_TEXT)
+while(walker.nextNode())cacheLabel(walker.currentNode)
+for(const attr of ['placeholder','aria-label','title'])for(const node of template.querySelectorAll('['+attr+']'))cacheLabel(node,attr)
+function renderLanguage(){
+ locale()
+ uiStrings.forEach(set=>set())
+ document.querySelector('footer').textContent='LeHari Chat   /   Teleprompter   ·   '+(en?'Local to this device':'Lokalno na ovom uređaju')
+}
+renderLanguage()
 const el=id=>document.getElementById(id),all=q=>[...document.querySelectorAll(q)],on=(id,fn)=>el(id).onclick=fn;
 // All positions refer to *display* words. Inflected numbers have a single canonical token.
 const VoiceMatch=(()=>{
  const ru='абвгдђежзијклљмнњопрстћуфхцчџш'.split('')
  const lat='a b v g d dj e z z i j k l lj m n nj o p r s t c u f h c c dz s'.split(' ')
- const alias={tri:'3',cetiri:'4',pet:'5',osam:'8',deset:'10',dvadeset:'20',trideset:'30',dvjesta:'200',dvesta:'200',dvijesto:'200',dvesto:'200',sesto:'600',seststo:'600',seststotina:'600',evra:'eura',euro:'eura',eur:'eura',evro:'eura',eure:'eura',evre:'eura',eura:'eura',tisuca:'hiljada',sto:'sta',ovde:'ovdje',mesecno:'mjesecno',faunder:'founder',faundera:'founder',foundera:'founder',kodeks:'codex',aide:'ajde',hajde:'ajde',poslacu:'poslacu',prvoj:'prvoj'}
+ const alias={one:'1',two:'2',three:'3',four:'4',five:'5',six:'6',seven:'7',eight:'8',nine:'9',ten:'10',twelve:'12',fifteen:'15',twenty:'20',thirty:'30',euros:'eura',tri:'3',cetiri:'4',pet:'5',osam:'8',deset:'10',dvadeset:'20',trideset:'30',dvjesta:'200',dvesta:'200',dvijesto:'200',dvesto:'200',sesto:'600',seststo:'600',seststotina:'600',evra:'eura',euro:'eura',eur:'eura',evro:'eura',eure:'eura',evre:'eura',eura:'eura',tisuca:'hiljada',sto:'sta',ovde:'ovdje',mesecno:'mjesecno',faunder:'founder',faundera:'founder',foundera:'founder',kodeks:'codex',aide:'ajde',hajde:'ajde',poslacu:'poslacu',prvoj:'prvoj'}
  function plain(s){
   return s.toLowerCase().replace(/[а-яђјљњћџ]/g,c=>lat[ru.indexOf(c)]||c)
    .replace(/đ/g,'dj').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
-   .replace(/€/g,' eura ').replace(/(\d)[.,](?=\d{3}\b)/g,'$1').replace(/[^a-z0-9]+/g,' ').trim()
+   .replace(/['’]/g,'').replace(/(\d+)\s*%/g,'$1 percent').replace(/€/g,' eura ').replace(/(\d)[.,](?=\d{3}\b)/g,'$1').replace(/[^a-z0-9]+/g,' ').trim()
  }
  const word=w=>Object.hasOwn(alias,w)?alias[w]:w
- function heard(s){
-  return plain(s).replace(/\b(?:6|sest) (?:000|hiljada|tisuca)\b/g,'6000')
+ function heard(s,english=false){
+  let text=plain(s)
+  if(english)text=text.replace(/\b(\d)000\b/g,'$1 thousand').replace(/\b(\d{1,2})00\b/g,'$1 hundred')
+  return text.replace(/\b(?:6|sest) (?:000|hiljada|tisuca)\b/g,'6000')
    .replace(/\b(?:sest|6) (?:sto|stotina)\b/g,'600')
    .replace(/\b(?:dvjesta|dvesta|dvesto|dvjesto|200) (?:prvoj|prva|jedan|1)\b/g,'201')
    .replace(/\ble (?:hari|harry)\b/g,'lehari').replace(/\bpo godi\b/g,'pogodi')
@@ -111,8 +300,8 @@ const VoiceMatch=(()=>{
   }
   return r.at(-1)<=limit?1.6:-1
  }
- function follow(book,cursor,transcript){
-  const {words,edges}=book, sound=heard(transcript)
+ function follow(book,cursor,transcript,english=false){
+  const {words,edges}=book, sound=heard(transcript,english)
   if(!sound.length||cursor>=words.length)return cursor
   const line=edges.findLastIndex(x=>x<=cursor)
   const low=Math.max(0,cursor-17),high=Math.min(words.length,cursor+23,edges[line+5]??words.length)
@@ -219,36 +408,108 @@ const TextTools=(()=>{
 })()
 if(typeof module!=='undefined')module.exports=TextTools
 
+// Coordinates are measured once per layout, not per audio packet or frame.
+// A logical line may span several visual rows at a large font size.
+const glide=(()=>{
+ let rows=[],height=0,y=0,goal=0,velocity=0,job=0,then=0,ready=false
+ const reduce=window.matchMedia?.('(prefers-reduced-motion: reduce)')
+ function measure(){
+   height=el('window').clientHeight
+   if(!height||!markers.length){ready=false;return}
+   rows=[]
+   let top
+   for(let k=0;k<markers.length;k++){
+     const m=markers[k],at=m.offsetTop
+     if(at!==top){
+       top=at
+       rows.push({word:k,mid:at+m.offsetHeight/2})
+     }
+   }
+ }
+ function target(cursor){
+   let low=0,high=rows.length
+   while(low+1<high){
+     const mid=(low+high)>>1
+     if(rows[mid].word<=cursor)low=mid
+     else high=mid
+   }
+   const a=rows[low],b=rows[low+1]
+   if(!b)return a.mid
+   const fraction=(cursor-a.word)/(b.word-a.word)
+   return a.mid+(b.mid-a.mid)*fraction
+ }
+ function paint(){
+   el('roller').style.transform='translate3d(0,'+(height/2-y).toFixed(3)+'px,0)'
+ }
+ function stop(){
+   cancelAnimationFrame(job)
+   velocity=job=0
+ }
+ function tick(now){
+   job=0
+   // Critically damped motion. A new speech result retargets the same glide.
+   const dt=Math.min(.05,Math.max(0,(now-then)/1000))
+   then=now
+   const distance=y-goal,omega=10,decay=Math.exp(-omega*dt)
+   const slope=velocity+omega*distance
+   y=goal+(distance+slope*dt)*decay
+   velocity=(velocity-omega*slope*dt)*decay
+   if(Math.abs(y-goal)<.04&&Math.abs(velocity)<.6){y=goal;velocity=0}
+   else job=requestAnimationFrame(tick)
+   paint()
+ }
+ function move(cursor,layout=false,manual=false){
+   if(layout||!ready)measure()
+   if(!height||!rows.length)return
+   goal=target(cursor)
+   if(layout||!ready||reduce?.matches||(!voice&&!manual&&!job)){
+     stop();y=goal;ready=true;paint()
+   }else if(!job&&Math.abs(y-goal)>.01){
+     then=performance.now();job=requestAnimationFrame(tick)
+   }
+ }
+ return {move,stop}
+})()
+
 const key=document.querySelector('meta[name=voice-key]').content
 const hosted=location.hostname==='127.0.0.1' && /^[0-9a-f]{48}$/.test(key)
 let voice=hosted, mic=null, book, voiceCursor=0, markers=[], completed=false
 let idx=0,run=false,progress=0,total=0,last=0,raf=0,nodes=[],starts=[],active=-1
 
 function status(message,state=''){
- el('msg').textContent=message
+ el('msg').textContent=tr(message)
  el('sound').dataset.state=state
 }
 function updateButton(){
- el('go').textContent=voice?(mic?'■ Zaustavi':completed?'↻ Ponovi glasom':'Prati moj glas'):
-  run?'Ⅱ Pauza':total>0&&progress>=total?'↻ Ponovi':'▶ Pokreni'
+ el('go').textContent=tr(voice?(mic?'■ Zaustavi':completed?'↻ Ponovi glasom':'Prati moj glas'):
+  run?'Ⅱ Pauza':total>0&&progress>=total?'↻ Ponovi':'▶ Pokreni')
  el('go').setAttribute('aria-pressed',Boolean(voice?mic:run))
 }
-function redraw(force=false){
- const i=voice?Math.min(nodes.length-1,book.edges.findLastIndex(n=>n<=voiceCursor)):
-   Math.max(0,starts.findLastIndex(v=>v<=progress))
- if(active!==i||force){
-  if(nodes[active])nodes[active].classList.remove('now')
-  nodes[i].classList.add('now');active=i
-  const offset=el('window').clientHeight/2-nodes[i].offsetTop-nodes[i].offsetHeight/2
-  el('roller').style.transform='translateY('+offset+'px)'
+let paintedWords=0
+function redraw(layout=false,manual=false){
+ if(!nodes.length)return
+ const position=voice?voiceCursor:progress
+ let low=0,high=nodes.length
+ while(low+1<high){
+   const mid=(low+high)>>1
+   if(starts[mid]<=position)low=mid
+   else high=mid
  }
- el('seek').value=1000*(voice?voiceCursor/book.words.length:progress/total)
+ const i=low
+ if(active!==i||layout){
+   nodes[active]?.classList.remove('now')
+   nodes[i].classList.add('now');active=i
+ }
+ glide.move(position,layout,manual)
+ el('seek').value=1000*position/total
  if(voice){
-   el('clock').textContent='Red '+(i+1)+' / '+nodes.length
-   markers.forEach((s,k)=>s.classList.toggle('read',k<voiceCursor))
+   el('clock').textContent=(en?'Line ':'Red ')+(i+1)+' / '+nodes.length
+   while(paintedWords<voiceCursor)markers[paintedWords++].classList.add('read')
+   while(paintedWords>voiceCursor)markers[--paintedWords].classList.remove('read')
  }else{
    const sec=w=>Math.round(60*w/Number(el('speed').value))
-   el('clock').textContent=sec(progress)+' / '+sec(total)+' s'
+   const clock=sec(progress)+' / '+sec(total)+' s'
+   if(el('clock').textContent!==clock)el('clock').textContent=clock
  }
 }
 function release(m){
@@ -262,6 +523,7 @@ function release(m){
 }
 function pause(note,state){
  cancelAnimationFrame(raf)
+ if(!completed)glide.stop()
  run=false
  const m=mic;mic=null
  if(m)release(m)
@@ -278,16 +540,16 @@ function seekLine(i){
  clearWindow()
  voiceCursor=book.edges[j];completed=false
  progress=starts[j];last=performance.now()
- redraw(true);updateButton()
+ redraw(false,true);updateButton()
 }
 function frame(t){
  if(!run||voice)return
- progress=Math.min(total,progress+Math.max(0,t-last)*Number(el('speed').value)/60000)
+ progress=Math.min(total,progress+Math.min(80,Math.max(0,t-last))*Number(el('speed').value)/60000)
  last=t;redraw()
  if(progress>=total)pause();else raf=requestAnimationFrame(frame)
 }
 async function sendPCM(m,raw){
- const response=await fetch('/speech',{method:'POST',headers:{'Content-Type':'application/octet-stream','X-Voice':key},
+ const response=await fetch('/speech',{method:'POST',headers:{'Content-Type':'application/octet-stream','X-Voice':key,'X-Speech-Language':el('spoken').value},
     body:raw,cache:'no-store',signal:m.cancel.signal})
  const data=await response.json()
  if(!response.ok)throw Error(data.error||'Osvježi stranicu.')
@@ -314,7 +576,7 @@ async function decode(m){
   const result=await sendPCM(m,buf)
   if(mic!==m||m.epoch!==epoch)return
   if(result.busy){m.dirty=true;return}
-  const next=VoiceMatch.follow(book,voiceCursor,result.text)
+  const next=VoiceMatch.follow(book,voiceCursor,result.text,el('spoken').value==='en')
   if(next>voiceCursor){
     voiceCursor=next;redraw();m.misses=0
     if(next===book.words.length){completed=true;pause();return}
@@ -380,15 +642,15 @@ async function listen(){
 }
 function play(){
  if(run||mic)return pause()
- if(!document.fullscreenElement)el('stage').scrollIntoView({block:'center'})
+ if(!document.fullscreenElement)el('stage').scrollIntoView({block:'center',behavior:'smooth'})
  if(voice)return listen()
- if(progress>=total)progress=0
+ if(progress>=total){progress=0;redraw(true)}
  run=true;last=performance.now();updateButton();raf=requestAnimationFrame(frame)
 }
 function setText(){
  const mode=el('mode').value,parts=mode==='full'?current.rows:mode==='first'?current.rows.slice(0,current.intro):current.rows.slice(current.intro)
  if(!parts.length)return
- completed=false;progress=0;pause();active=-1;starts=[];total=0;voiceCursor=0;markers=[]
+ completed=false;progress=0;pause();active=-1;starts=[];total=0;voiceCursor=0;markers=[];paintedWords=0
  book=VoiceMatch.script(parts)
  el('roller').replaceChildren()
  nodes=parts.map((t,i)=>{
@@ -405,15 +667,16 @@ function setText(){
  all('.hook').forEach((b,i)=>b.setAttribute('aria-pressed',i===idx))
  redraw(true);updateButton()
 }
+function updateHelp(){el('help').textContent=tr(voice?'Razmak uključuje i zaustavlja mikrofon. Strelicama ← i → ili klikom izaberi red. Govor se obrađuje na Macu, bez čuvanja snimka.':'Razmak za pauzu ili nastavak. Strelice lijevo i desno mijenjaju red.')}
 function setDriver(value){
  const i=Math.max(0,active)
  pause();voice=value;completed=false
  el('stage').classList.toggle('voice',voice)
- el('sound').hidden=!voice;el('tempo').hidden=voice
+ el('spoken').hidden=!voice;el('sound').hidden=!voice;el('tempo').hidden=voice
  el('byVoice').setAttribute('aria-pressed',voice)
  el('byTime').setAttribute('aria-pressed',!voice)
- el('help').textContent=voice?'Razmak uključuje i zaustavlja mikrofon. Strelicama ← i → ili klikom izaberi red. Govor se obrađuje na Macu, bez čuvanja snimka.':'Razmak za pauzu ili nastavak. Strelice lijevo i desno mijenjaju red.'
- seekLine(i);pause()
+ updateHelp()
+ seekLine(i);pause();redraw(true)
 }
 el('mode').onchange=setText
 el('speed').oninput=e=>{el('rate').value=e.target.value;redraw()}
@@ -422,17 +685,23 @@ el('seek').oninput=e=>{
  progress=total*fraction;voiceCursor=Math.floor(book.words.length*fraction)
  completed=voiceCursor===book.words.length
  if(voice&&completed)pause()
- redraw();updateButton()
+ redraw(false,true);updateButton()
 }
 on('go',play);on('reset',setText);on('mirror',()=>el('mirror').setAttribute('aria-pressed',el('mirrorArea').classList.toggle('flip')))
 on('prev',()=>seekLine(active-1));on('next',()=>seekLine(active+1))
-on('byVoice',()=>{if(hosted)setDriver(true);else if(!isCustom())location.href='http://127.0.0.1:48372/founder-reel';else el('offline').textContent='Prvo preuzmi TXT. Za Glas otvori Prati-glas.command i uvezi taj TXT u Moje skripte.'})
+on('byVoice',()=>{if(hosted)setDriver(true);else if(!isCustom())location.href='http://127.0.0.1:48372/founder-reel';else el('offline').textContent=tr('Prvo preuzmi TXT. Za Glas otvori Prati-glas.command i uvezi taj TXT u Moje skripte.')})
 on('byTime',()=>setDriver(false))
 el('offline').hidden=hosted
 if(!document.fullscreenEnabled)el('wide').hidden=true
 on('wide',()=>document.fullscreenElement?document.exitFullscreen():el('stage').requestFullscreen())
-document.onfullscreenchange=()=>{el('wide').textContent=document.fullscreenElement?'Smanji':'Cijeli ekran';redraw(true)}
+document.onfullscreenchange=()=>{el('wide').textContent=tr(document.fullscreenElement?'Smanji':'Cijeli ekran');redraw(true)}
 window.onresize=()=>redraw(true)
+if(window.ResizeObserver){
+ const geometry=new ResizeObserver(()=>{if(!el('record').hidden)redraw(true)})
+ geometry.observe(el('window'));geometry.observe(el('roller'))
+}
+el('spoken').onchange=()=>{pause();redraw(true)}
+document.fonts?.ready.then(()=>redraw(true))
 document.onvisibilitychange=()=>{if(document.hidden)pause()}
 window.addEventListener('pagehide',()=>pause())
 document.addEventListener('keydown',e=>{
@@ -443,7 +712,7 @@ document.addEventListener('keydown',e=>{
 
 let current,edited=null,dirty=false,archive=false,price=30
 const isCustom=()=>idx===-1
-const eur=v=>new Intl.NumberFormat('de-DE').format(v)+' €'
+const eur=v=>en?(v<0?'−':'')+'€'+Math.abs(v).toLocaleString('en-US'):new Intl.NumberFormat('de-DE').format(v)+' €'
 const countWords=t=>t.trim().split(/\s+/).filter(Boolean).length
 const fmt=t=>Math.round(countWords(t)*60/165)+' s'
 const text=(id,value)=>el(id).textContent=value
@@ -452,11 +721,11 @@ const make=(parent,tag,value,cls='')=>{
 }
 function calc(){
  const n=Number(el('qty').value),margin=price-data.cost,p=n*margin-data.fixed
- text('units',n+' kom. mjesečno');text('margin',eur(margin))
+ text('units',n+(en?' units per month':' kom. mjesečno'));text('margin',eur(margin))
  text('sum',n+' × '+eur(margin)+' − '+eur(data.fixed)+' = '+eur(p))
  text('rev',eur(n*price));text('profit',(p>0?'+':'')+eur(p))
  el('profit').style.color=p>0?'#a9efc9':p<0?'#ff9a92':'#ffb783'
- text('payback',p>0?'Povrat 1.200 € za pripremu do kraja '+Math.ceil(data.startup/p)+'. mjeseca.':'Ovim rezultatom ne vraćaš 1.200 € za pripremu.')
+ text('payback',en?(p>0?'The €1,200 setup cost is recovered by the end of month '+Math.ceil(data.startup/p)+'.':'At this rate you cannot recover the €1,200 setup cost.'):p>0?'Povrat 1.200 € za pripremu do kraja '+Math.ceil(data.startup/p)+'. mjeseca.':'Ovim rezultatom ne vraćaš 1.200 € za pripremu.')
  all('[data-n]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.n)===n))
  all('[data-price]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.price)===price))
 }
@@ -471,35 +740,42 @@ function showView(id){
 }
 function loadDoc(doc,i=-1){
  const rows=TextTools.wrap(doc.body)
- if(!rows.length)throw Error('Unesi tekst koji želiš da čitaš.')
+ if(!rows.length)throw Error(tr('Unesi tekst koji želiš da čitaš.'))
  idx=i
  const intro=TextTools.wrap(doc.body.trim().split(/\r?\n/)[0]).length
  current={...doc,rows,intro:intro===rows.length?1:Math.max(1,intro)}
  el('hooks').hidden=isCustom();el('defaults').hidden=!isCustom()
  all('[data-view]').filter(b=>['calc','plan'].includes(b.dataset.view)).forEach(b=>b.hidden=isCustom())
- text('screenName',isCustom()?doc.title:'Tri skripte za snimanje')
- text('brief',isCustom()?'Tekst je podijeljen u redove za čitanje. Original možeš izmijeniti u editoru.':'Izaberi cijeli video. Svaka verzija ima svoj tekst, računicu, kadrove i opis.')
- text('reading',(isCustom()?(doc.id?'Moja skripta':'Privremeni tekst'):doc.title)+' · '+countWords(doc.body)+' riječi · oko '+fmt(doc.body))
- text('edit',isCustom()?'Uredi tekst':'Uredi kopiju')
+ el('spoken').value=(isCustom()?(/(š|đ|ž|ć|č|[а-я]|\b(je|za|kako|eura|nijesam|što|da|ovo|koji|nije)\b)/iu.test(doc.body)?'hr':/\b(english|this|the|that|for|you|your|how|and|it|are|is|we|with)\b/i.test(doc.body)?'en':en?'en':'hr'):en?'en':'hr')
+ describe(doc)
  el('mode').value='full';el('mode').hidden=rows.length<2
  showView('record');setText()
+}
+function describe(doc){
+ text('screenName',isCustom()?doc.title:tr('Tri skripte za snimanje'))
+ text('brief',isCustom()?tr('Tekst je podijeljen u redove za čitanje. Original možeš izmijeniti u editoru.'):tr('Izaberi cijeli video. Svaka verzija ima svoj tekst, računicu, kadrove i opis.'))
+ text('reading',(isCustom()?(doc.id?tr('Moja skripta'):tr('Privremeni tekst')):doc.title)+' · '+countWords(doc.body)+(en?' words · about ':' riječi · oko ')+fmt(doc.body))
+ text('edit',isCustom()?tr('Uredi tekst'):tr('Uredi kopiju'))
 }
 function chooseBuilt(i){
  const t=data.takes[i]
  loadDoc({title:t.title+' · '+t.topic,body:t.text},i)
- text('planTitle',t.title+' · '+t.topic+' · oko '+t.seconds+' s')
+ text('planTitle',t.title+' · '+t.topic+(en?' · about ':' · oko ')+t.seconds+' s')
  text('caption',t.caption);text('promptText',t.prompt);text('notes',data.notes)
  el('shots').replaceChildren()
  t.plan.forEach(([time,h,p])=>{const a=make(el('shots'),'div','','shot');make(a,'span',time+' s');const b=make(a,'div','');make(b,'b',h);make(b,'p',p)})
  price=[30,30,27][i];el('qty').value=[200,150,300][i];el('stock').open=i===1
  text('scenario',t.title+' · '+t.topic);calc()
 }
-data.takes.forEach((t,i)=>{
+function hooks(){
+ el('hooks').replaceChildren()
+ data.takes.forEach((t,i)=>{
  const b=make(el('hooks'),'button','','hook')
  make(b,'span','ABC'[i]+' / '+t.title+' · '+t.seconds+' s','eyebrow')
  make(b,'b',t.hook);make(b,'small',t.hint)
  b.onclick=()=>chooseBuilt(i)
-})
+ })
+}
 all('[data-view]').forEach(b=>b.onclick=()=>showView(b.dataset.view))
 on('defaults',()=>chooseBuilt(0))
 on('download',()=>{
@@ -512,16 +788,16 @@ const backupKey='lehari.scripts.local.1'
 async function requestScript(data){
  if(hosted){
   let r
-  try{r=await fetch('/scripts',{method:'POST',headers:{'Content-Type':'application/json','X-Voice':key},body:JSON.stringify(data),cache:'no-store'})}catch{throw Error('Pokreni Studio i osvježi stranicu.')}
+  try{r=await fetch('/scripts',{method:'POST',headers:{'Content-Type':'application/json','X-Voice':key},body:JSON.stringify(data),cache:'no-store'})}catch{throw Error(tr('Pokreni Studio i osvježi stranicu.'))}
   const result=await r.json()
-  if(!r.ok)throw Error(result.error||'Skripta nije sačuvana.')
+  if(!r.ok)throw Error(result.error||tr('Skripta nije sačuvana.'))
   return result
  }
  const docs=JSON.parse(localStorage.getItem(backupKey)||'[]')
  if(data.op==='list')return docs
  const old=docs.find(d=>d.id===data.id)
  if(data.op==='get')return old
- if(data.id&&(!old||old.rev!==data.rev))throw Error('Otvori posljednju verziju skripte.')
+ if(data.id&&(!old||old.rev!==data.rev))throw Error(tr('Otvori posljednju verziju skripte.'))
  const d={...old,id:data.id||crypto.randomUUID(),rev:(old?.rev||0)+1,archived:0,updated:Date.now()}
  if(data.op==='save'){d.body=data.body;d.title=data.title}
  if(data.op==='archive')d.archived=1
@@ -529,35 +805,35 @@ async function requestScript(data){
 }
 function stats(){
  const b=el('scriptText').value
- text('count',countWords(b)+' riječi  ·  oko '+fmt(b)+'  ·  '+b.length.toLocaleString('de-DE')+' znakova')
+ text('count',countWords(b)+(en?' words  ·  about ':' riječi  ·  oko ')+fmt(b)+'  ·  '+b.length.toLocaleString(en?'en-US':'de-DE')+(en?' characters':' znakova'))
 }
-function okNew(){return !dirty||confirm('Zamijeniti nesačuvani tekst u editoru?')}
+function okNew(){return !dirty||confirm(tr('Zamijeniti nesačuvani tekst u editoru?'))}
 function editor(doc=null,force=false){
  if(!force&&!okNew())return
  edited=doc?.id?doc:null
  el('scriptName').value=doc?.title||'';el('scriptText').value=doc?.body||''
- text('editTitle',edited?'Uredi skriptu':'Nova skripta');text('warning','')
+ text('editTitle',edited?tr('Uredi skriptu'):tr('Nova skripta'));text('warning','')
  el('duplicate').hidden=!edited;dirty=false;stats();showView('library')
 }
-function warn(e){text('warning',e.message||'Provjeri tekst.')}
+function warn(e){text('warning',tr(e.message||'Provjeri tekst.'))}
 function safe(fn){return async()=>{try{await fn()}catch(e){warn(e)}}}
 async function refreshShelf(){
  const board=el('shelf');board.replaceChildren()
  try{
   const rows=(await requestScript({op:'list'})).filter(r=>!!r.archived===archive)
   board.replaceChildren()
-  if(!rows.length)make(board,'p',archive?'Arhiva je prazna.':'Ovdje će biti tvoje sačuvane skripte.','mini')
+  if(!rows.length)make(board,'p',archive?tr('Arhiva je prazna.'):tr('Ovdje će biti tvoje sačuvane skripte.'),'mini')
   for(const doc of rows){
    const box=make(board,'div','','item');make(box,'b',doc.title)
-   make(box,'small',new Date(doc.updated).toLocaleDateString('sr-Latn')+' · '+(doc.chars??doc.body.length)+' znakova')
+   make(box,'small',new Date(doc.updated).toLocaleDateString(en?'en-GB':'sr-Latn')+' · '+(doc.chars??doc.body.length)+(en?' characters':' znakova'))
    const row=make(box,'div','','row')
    const open=()=>requestScript({op:'get',id:doc.id})
    if(!archive){
-    make(row,'button','Učitaj','primary').onclick=safe(async()=>loadDoc(await open()))
-    make(row,'button','Uredi').onclick=safe(async()=>editor(await open()))
+    make(row,'button',tr('Učitaj'),'primary').onclick=safe(async()=>loadDoc(await open()))
+    make(row,'button',tr('Uredi')).onclick=safe(async()=>editor(await open()))
    }
-   make(row,'button',archive?'Vrati':'Arhiviraj').onclick=safe(async()=>{
-    if(edited?.id===doc.id&&dirty){throw Error('Prvo sačuvaj svoje izmjene.')}
+   make(row,'button',archive?tr('Vrati'):tr('Arhiviraj')).onclick=safe(async()=>{
+    if(edited?.id===doc.id&&dirty){throw Error(tr('Prvo sačuvaj svoje izmjene.'))}
     await requestScript({op:archive?'restore':'archive',id:doc.id,rev:doc.rev})
     if(edited?.id===doc.id)editor(null,true)
     if(current?.id===doc.id){current.id=null;current.rev=null}
@@ -568,8 +844,8 @@ async function refreshShelf(){
 }
 async function apply(save,copy=false){
  const body=el('scriptText').value.trim(),title=el('scriptName').value.trim()||body.split('\n')[0].trim().slice(0,70)
- if(!body||!TextTools.wrap(body).length)throw Error('Zalijepi tekst ili izaberi fajl.')
- if(body.length>40000||title.length>120)throw Error('Najviše 40.000 znakova za tekst i 120 za naslov.')
+ if(!body||!TextTools.wrap(body).length)throw Error(tr('Zalijepi tekst ili izaberi fajl.'))
+ if(body.length>40000||title.length>120)throw Error(tr('Najviše 40.000 znakova za tekst i 120 za naslov.'))
  let doc={body,title}
  if(save){
   if(el('save').disabled)return
@@ -577,7 +853,7 @@ async function apply(save,copy=false){
   try{
    doc=await requestScript({op:'save',...doc,id:copy?null:edited?.id,rev:edited?.rev})
    edited=doc;dirty=false;el('scriptName').value=doc.title
-   text('editTitle','Uredi skriptu');el('duplicate').hidden=false
+   text('editTitle',tr('Uredi skriptu'));el('duplicate').hidden=false
   }finally{el('save').disabled=false}
  }
  text('warning','');loadDoc(doc)
@@ -585,11 +861,11 @@ async function apply(save,copy=false){
 async function upload(f){
  if(!f||!okNew())return
  const ext=f.name.split('.').pop().toLowerCase()
- if(!['txt','md','docx','vtt','srt'].includes(ext))throw Error('Izaberi TXT, MD, DOCX, SRT ili VTT.')
- if(f.size>(ext==='docx'?8000000:1000000))throw Error('Fajl je prevelik. Zalijepi tekst koji želiš da čitaš.')
+ if(!['txt','md','docx','vtt','srt'].includes(ext))throw Error(tr('Izaberi TXT, MD, DOCX, SRT ili VTT.'))
+ if(f.size>(ext==='docx'?8000000:1000000))throw Error(tr('Fajl je prevelik. Zalijepi tekst koji želiš da čitaš.'))
  const raw=ext==='docx'?await TextTools.docx(await f.arrayBuffer()):await f.text()
  const body=TextTools.clean(raw,ext)
- if(!body)throw Error('Nijesam našao tekst u ovom fajlu.')
+ if(!body)throw Error(tr('Nijesam našao tekst u ovom fajlu.'))
  editor({body,title:f.name.slice(0,-ext.length-1).slice(0,120)},true);dirty=true
 }
 on('pick',()=>el('choose').click())
@@ -600,15 +876,36 @@ target.ondragleave=()=>target.classList.remove('drag')
 target.ondrop=e=>{target.classList.remove('drag');if(e.dataTransfer.files.length){e.preventDefault();upload(e.dataTransfer.files[0]).catch(warn)}}
 for(const id of ['scriptName','scriptText'])el(id).oninput=()=>{stats();dirty=true;text('warning','')}
 on('newFromStage',()=>{if(dirty)showView('library');else editor()})
-on('edit',()=>{if(!current.id&&dirty&&el('scriptText').value.trim()===current.body)showView('library');else editor({...current,title:isCustom()?current.title:current.title+' · kopija'})})
+on('edit',()=>{if(!current.id&&dirty&&el('scriptText').value.trim()===current.body)showView('library');else editor({...current,title:isCustom()?current.title:current.title+(en?' · copy':' · kopija')})})
 on('fresh',()=>editor())
 on('save',safe(()=>apply(true)))
 on('once',safe(()=>apply(false)))
 on('duplicate',safe(()=>apply(true,true)))
-on('archiveTab',()=>{archive=!archive;text('archiveTab',archive?'Aktivne':'Arhiva');refreshShelf()})
-text('storageInfo',hosted?'Zalijepi tekst ili uvezi fajl. Sačuvane skripte ostaju na ovom Macu, dostupne iz ChatGPT-a i Safarija preko lokalnog Studija.':'Otvorio si HTML fajl. Skripte se čuvaju samo u ovom pregledniku. Za glas i zajedničku biblioteku otvori Prati-glas.command.')
+on('archiveTab',()=>{archive=!archive;text('archiveTab',archive?tr('Aktivne'):tr('Arhiva'));refreshShelf()})
+function storage(){text('storageInfo',hosted?tr('Zalijepi tekst ili uvezi fajl. Sačuvane skripte ostaju na ovom Macu, dostupne iz ChatGPT-a i Safarija preko lokalnog Studija.'):tr('Otvorio si HTML fajl. Skripte se čuvaju samo u ovom pregledniku. Za glas i zajedničku biblioteku otvori Prati-glas.command.'))}
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}})
-stats();chooseBuilt(0);setDriver(voice)
+function changeLanguage(){
+ const previous=all('[data-view]').find(b=>b.getAttribute('aria-pressed')==='true').dataset.view
+ const units=el('qty').value,priceBefore=price,stock=el('stock').open
+ pause()
+ toggleLanguage()
+ data=en?enTakes:meTakes
+ renderLanguage();hooks();storage();stats();updateHelp()
+ text('editTitle',tr(edited?'Uredi skriptu':'Nova skripta'))
+ text('archiveTab',tr(archive?'Aktivne':'Arhiva'))
+ text('warning','')
+ if(isCustom()){
+   describe(current)
+   pause();updateButton()
+   if(previous==='record')redraw(true)
+ }else{
+   chooseBuilt(idx)
+   price=priceBefore;el('qty').value=units;el('stock').open=stock;calc()
+ }
+ showView(previous)
+}
+on('language',changeLanguage)
+hooks();storage();stats();chooseBuilt(0);setDriver(voice)
 if(location.hash==='#scripts')showView('library')
 
 </script></body></html>

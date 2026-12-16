@@ -128,3 +128,12 @@ test('Founder · lokalni nacrt, pravi paket i odjava',()=>{
   assert.match(drafts[0].body,/releases\/tag\/v1\.0\.0/)
  }finally{store.close()}
 })
+test('English and Montenegrin reply placeholders can be mixed without changing the rule',()=>{
+ const {store,rule}=init()
+ try{
+  rule.reply='Hi {{name}}, {{ime}}. {{channel}} / {{mreža}}, {{post}} / {{objava}}.'
+  const result=evaluate(rule,sample)
+  assert.equal(result.reply,'Hi Ana, Ana. Instagram / Instagram, P001 / P001.')
+  assert.ok(rule.reply.includes('{{name}}'))
+ }finally{store.close()}
+})

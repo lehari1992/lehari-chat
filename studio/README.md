@@ -1,4 +1,18 @@
-# LeHari Chat Studio 2.1 • lokalna verzija
+# LeHari Chat Studio 2.2
+
+## English
+
+Start with Node.js 24 in this folder. Run `node studio.mjs` and visit [Studio in English](http://127.0.0.1:48372/?lang=en). Press **EN** or **ME** in the header to change the interface language. Your choice is remembered in this browser. Messages, contacts, custom scripts and rules retain their original text.
+
+- Open **Overview → Test rule** to preview a comment. Enter a keyword such as LEHARI IG and click **Run test**. The preview does not save or send anything. You can use **Use English example** on a built-in rule or write your own reply with `{{name}}`, `{{channel}}` and `{{post}}`. Save only when you want to change a rule. Saving pauses it.
+- **Enable locally** applies rules to future manual entries or JSON imports. Try **Import JSON** with `primjer.json`. Review your drafts in **Inbox** and send them manually in the original app. Manage tags and notes in **Contacts** and move cards in **Sales**. **Analytics** counts local events and drafts. **Channels** describes how each source is handled.
+- In [My scripts](http://127.0.0.1:48372/founder-reel?lang=en#scripts), paste up to 40,000 characters or import TXT, DOCX, Markdown, SRT or VTT. Choose **Save and load** or **Read without saving**. Change the interface language to switch between the two built-in sets of examples. Imported scripts stay as written.
+- **Tempo** moves continuously at your chosen words per minute. **Voice** glides toward recognized words and waits when you stop talking. Select **English** or **Crnogorski** in the speech menu before starting. Space pauses or resumes. The arrows and a click on any line let you repeat it. Voice recognition requires a local Whisper model and Python. See the voice setup instructions in the main README or Voice-setup.md in the Studio ZIP.
+- Keep the server on your trusted computer. Anyone with access to the local port can open Studio. Contacts and scripts are stored locally in unencrypted SQLite files. Audio is processed locally in memory. Close the server with Control+C. Test with `node --test test.mjs scripts.test.mjs`.
+
+## Crnogorski
+
+Pritisni **EN** ili **ME** za promjenu jezika. **Tempo** pomjera tekst ravnomjerno, dok **Glas** prati prepoznate riječi i čeka u pauzi. Jezik govora izaberi posebno prije uključivanja mikrofona. Tvoje skripte, pravila i poruke ostaju u izvornom obliku.
 
 Pokreni LeHari-Chat.command na Macu. Za pokretanje na macOS, Linux ili Windows koristi Node.js 24 i komandu `node studio.mjs` u ovom folderu. Otvori http://127.0.0.1:48372 dok server radi. Ako je server već pokrenut, pokretač će samo otvoriti stranicu. Za prekid servera pokrenutog iz Terminala koristi Control+C u njegovom prozoru.
 
@@ -29,7 +43,7 @@ U Studiju otvori **Moje skripte** ili http://127.0.0.1:48372/founder-reel#script
 3. Strelicama lijevo i desno ili klikom na tekst izaberi red za ponavljanje. Razmak ili Zaustavi isključuje mikrofon. Promjena uvoda, drugi prikaz i skrivanje stranice takođe prekidaju slušanje. Tempo je opcija za čitanje po zadatoj brzini.
 4. Ako skratiš rečenicu ili improvizuješ i tekst zastane, pročitaj nekoliko riječi prikazanog reda. U buci se ponekad treba vratiti strelicom.
 
-Audio ide samo na 127.0.0.1, u kratkim odsječcima u memoriji. Studio ne upisuje snimak ili transkript u fajl ili bazu. Pozadinski proces se gasi poslije minuta bez zahtjeva. Za praćenje glasa podesi lokalni Python i model kako je opisano u glavnom README fajlu. Jezičko podešavanje je hr za govor na našem jeziku. Model i Python nijesu dio ZIP-a. Za ovo nije potreban Docker.
+Audio ide samo na 127.0.0.1, u kratkim odsječcima u memoriji. Studio ne upisuje snimak ili transkript u fajl ili bazu. Pozadinski proces se gasi poslije minuta bez zahtjeva. Za praćenje glasa podesi lokalni Python i model kako je opisano u glavnom README fajlu. Za govor na našem jeziku koristi se hr, za engleski en. Model i Python nijesu dio ZIP-a. Za ovo nije potreban Docker.
 
 ## Rad s kontaktima
 

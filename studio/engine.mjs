@@ -46,7 +46,7 @@ export function evaluate(r,raw,tags=[]){
   ]
   const fail=tests.findIndex(t=>!t[0])
   const variant=r.replyB?(createHash('sha256').update(JSON.stringify([e.channel,e.actor,r.name])).digest()[0]<128?'A':'B'):''
-  const compose=text=>text.replace(/\{\{(ime|mreža|objava)\}\}/gu,(_,k)=>({ime:e.name.split(/\s/)[0],mreža:e.channel,objava:e.post})[k])
+  const compose=text=>text.replace(/\{\{(ime|mreža|objava|name|channel|post)\}\}/gu,(_,k)=>({name:e.name.split(/\s/)[0],channel:e.channel,post:e.post,ime:e.name.split(/\s/)[0],mreža:e.channel,objava:e.post})[k])
   return {matched:fail<0,step:fail<0?6:fail,variant,follow:fail<0?compose(r.follow||''):'',reason:fail<0?'Uslovi ispunjeni':tests[fail][1],
     reply:fail<0?compose(variant==='B'?r.replyB:r.reply):''}
 }

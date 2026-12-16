@@ -33,3 +33,7 @@ dialog{width:min(590px,94vw);border:0;border-radius:18px;box-shadow:0 24px 100px
 .launch{background:radial-gradient(circle at 108% 120%,#2554ff,transparent 59%),#122343;color:white;border:0}.launch .eyebrow{color:#a9bfff}.launch h2{font-size:23px;margin-top:7px}.launch p{color:#d4dff5;margin-bottom:17px}.launch .btn{color:#14285a}
 @keyframes meter{from{transform:scaleX(0)}}@media(prefers-reduced-motion:reduce){.track div{animation:none}}
 @media(max-width:760px){.extras{display:none}.spotlight{padding:20px}.spotlight:after{width:44%;top:-12%}.spotlight p{max-width:72%}.stat{min-width:0}.home{grid-template-columns:1fr}.home .line{flex-wrap:wrap}.top{gap:12px}}@media(max-width:420px){.spotlight:after{width:36%;top:-17%}.spotlight .row{gap:6px}.spotlight button,.spotlight .btn{padding:9px}.spotlight p{max-width:94%}}
+
+#language{font-size:12px;letter-spacing:.045em;font-weight:710;min-height:36px;padding:8px 12px}
+header,header .row{flex-wrap:wrap}
+@media(max-width:560px){header .row{justify-content:flex-end}header #health{font-size:11px}header #language{padding:7px 10px}}
